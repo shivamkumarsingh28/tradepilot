@@ -60,9 +60,16 @@ def _qty_text(rng: random.Random, qty: int, style: str) -> str:
 
 
 def _render_item(rng: random.Random, product, qty: int | None, style: str) -> str:
-    alias = rng.choice([product.name, *(product.aliases or [product.name])])
+    # Full distinctive product name: the eval matcher must resolve uniquely.
+    alias = product.name
     if rng.random() < 0.12:
-        alias = alias[: max(3, len(alias) - 2)]  # typo: chopped ending
+        words = alias.split()
+        if alias[-1].isdigit() and len(words) > 2:
+            # Drop one middle word (buyers skip words, not splice mid-word).
+            del words[rng.randrange(1, len(words) - 1)]
+            alias = " ".join(words)
+        elif not alias[-1].isdigit():
+            alias = alias[: max(3, len(alias) - 2)]  # typo: chopped ending
     unit_word = {"bag": "bori", "pcs": "pcs", "ton": "ton", "carton": "carton"}.get(product.unit, product.unit)
     if style == "hinglish":
         qty_part = "" if qty is None else f"{qty} {unit_word} "

@@ -18,8 +18,8 @@ test: ## Run the pytest suite (Mock LLM only, no network, no cost)
 lint: ## Ruff lint over source and tests
 	py -m ruff check src tests
 
-eval: ## Full eval suite (arrives in Phase 3 with evals/run_eval.py)
-	py -c "import pathlib; print('Eval suite arrives in Phase 3 - not executed yet.' if not pathlib.Path('evals/run_eval.py').exists() else 'Run: py evals/run_eval.py')"
+eval: ## Full eval suite: v0 vs v1 on golden.jsonl -> console table + reports + docs
+	py evals/run_eval.py
 
 migrate: ## Database migrations (arrive with SQLAlchemy+Alembic in Phase 1)
 	echo "Migration tooling arrives in Phase 1 - not executed yet."

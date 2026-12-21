@@ -57,7 +57,10 @@ def _family_rows(tenant_id: str, families, rng: random.Random, target: int) -> l
                 break
             counter += 1
             diameter = rng.choice([6, 8, 10, 12, 16, 20, 110, 160])
-            name = stem.format(d=diameter) if "{d}" in stem else f"{stem} v{counter % 3 + 1}" if counter % 5 == 0 else stem
+            # Unique names: grade/variant suffix keeps every product distinguishable.
+            grade = rng.choice(["Standard", "Premium", "Economy", "Plus"])
+            base = stem.format(d=diameter) if "{d}" in stem else stem
+            name = f"{base} {grade} {counter}"
             price = round(rng.uniform(lo, hi), 2)
             floor = round(price * rng.uniform(0.85, 0.92), 2)
             rows.append({

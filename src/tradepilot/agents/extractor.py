@@ -14,7 +14,8 @@ from ..domain.models import ExtractedInquiry, ExtractedItem
 UNITS = {"bag", "bags", "pcs", "pc", "piece", "pieces", "kg", "ton", "tons", "tonnes", "box", "boxes", "bucket", "buckets", "carton", "cartons", "roll", "rolls"}
 ITEM_RE = re.compile(r"(?P<qty>\d+(?:\.\d+)?)\s*(?P<rest>[^,;\n]+)")
 DISC_RE = re.compile(r"(\d+(?:\.\d+)?)\s*%")
-STOP = re.compile(r"\b(please|pls|need|price for|looking for|can you|by|call|mail|email|discount|hi|hello|do)\b.*$", re.I)
+STOP = re.compile(r"\b(please|pls|need|price for|looking for|can you|by|call|mail|email|discount|hi|hello|do|"
+                  r"chahiye|chaahiye|चाहिए|चाहिये|چھاہیے|چاہیے|أحتاج|احتاگ|بھائی|بھائى|بھائی|भाई|bhai)\b.*$", re.I | re.S)
 
 
 class Extractor(Protocol):
