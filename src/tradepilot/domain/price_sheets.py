@@ -7,6 +7,7 @@ and verify() additionally demands owner acknowledgement of every warning
 Pure functions, no I/O: the API/persistence layers (later phases) own
 storage, this module owns the rules.
 """
+
 from __future__ import annotations
 
 import csv

@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+
 import pytest
 
 from tradepilot.domain.price_sheets import (
