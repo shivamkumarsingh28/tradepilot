@@ -55,3 +55,137 @@ Known limitations and risks:
 What changed compared to the previous phase:
 - Nothing before this: this is the first logged phase.
 - Starting point: prototype core already present and green.
+
+---
+
+## Phase 1 - Core engine + data (done)
+
+What we built (plain words, 10 lines):
+- P1a: pricing hardened. Bad inputs (float, zero qty, 150% discount)
+  now raise instead of silently poisoning totals. Totals recompute
+  themselves (L6). A stored quote can be re-verified with one call.
+- P1b: price-sheet upload gate. New supplier lists are parsed and
+  validated; anything with a bad row is rejected outright. A clean
+  sheet still needs owner acknowledgement of every warning (price
+  swing 30%+, new/removed items) before it may go live.
+- P1c: three tenants, one codebase. Gulf Build (CSV), Desert Foods
+  (nested JSON + USD x 3.6725), Emirates Tech (semicolon CSV +
+  decimal comma + USD). Differences live in YAML + adapters only;
+  a grep test proves no tenant name appears in agent/domain/API code.
+- P1d: synthetic data. Seeded generators make 48/36/40-SKU catalogs
+  and 3,000 messy inquiries (2000/500/500) plus a stratified golden
+  set of 200 (100/50/50). Public files hide ground truth; only the
+  golden file carries it (eval-only). docs/inquiry_analysis.md
+  reports measured shares: 31.8% clarify, 22.9% handover, 26.3%
+  discount asks, 5-language mix, 2.8% spam.
+
+Files added or changed:
+- Added: src/tradepilot/domain/price_sheets.py,
+  src/tradepilot/tenants/ (loader + adapters),
+  configs/tenants/*.yaml (3), data/tenants/*/price_list.*,
+  data_gen/generate_price_lists.py, data_gen/generate_inquiries.py,
+  data_gen/inquiries/*.jsonl (3000), evals/datasets/golden.jsonl (200),
+  docs/inquiry_analysis.md, tests/test_price_sheets.py,
+  tests/test_tenants.py, tests/test_data_gen.py.
+- Changed: domain/pricing.py + policy.py (strict validation),
+  tests/test_pricing.py + test_policy.py (+ Section 8.3 example),
+  pyproject.toml + requirements.txt (pyyaml>=6).
+
+How to run and check it:
+- `py data_gen/generate_price_lists.py` then
+  `py data_gen/generate_inquiries.py` (seeded, deterministic).
+- `py -m pytest -q` -> 36 passed at end of Phase 1.
+- `py -m ruff check src tests data_gen` -> clean.
+
+What was tested (and what was NOT executed yet):
+- Tested: exact totals incl. the two-line 14924.70 example, floor
+  and cap enforcement, upload gate incl. 50% swing block, all three
+  adapters (mapping/dotted-path/FX/comma), generator determinism
+  and truth-hygiene. All Mock/rule-based, no network, no cost.
+- Not executed yet: eval runner (Phase 3), real LLM, channels live,
+  Postgres wiring, Docker full stack on this machine.
+
+Enhancements added and why:
+- None beyond the blueprint. Only missing pieces were added.
+
+Known limitations and risks:
+- Synthetic shares are planted by the generator; pilot interviews
+  must replace them with measured market numbers.
+- Old demo catalog path (CATALOG_PATH) still points at
+  data/sample/catalog.csv; tenant catalogs load via the new loader.
+
+What changed compared to the previous phase:
+- Phase 0: setup only. Phase 1: money safety, catalog gate,
+  multi-tenant data layer, and the dataset the evals will run on.
+
+---
+
+## Phase 2 - Agent + handover (done)
+
+What we built (plain words, 10 lines):
+- P2a: LLM provider layer. One interface, mock implementation
+  (deterministic, offline, free). Every call records tokens and
+  prompt version; cost_usd() implements the Section 13 formula.
+  Unknown providers fail loudly with a clear message.
+- P2b: LLM-output validation L1-L5. Strict schema (extra keys and
+  prices rejected, 20 items max), evidence check with Arabic/Urdu/
+  Hindi digit folding, plausibility ranges, catalog grounding via
+  the code matcher, shadow-compare with confidence penalties.
+  Versioned prompt in prompts/extract.v1.md.
+- P2c: conversation state machine. Clarification merging, discount
+  renegotiation (cap enforced, old quote superseded, revision needs
+  fresh approval), accept/cancel paths, stale "yes" hands over
+  instead of inventing an order, 3 empty rounds hand over.
+- P2d: handover + guardrails. Input screen (injection urgent,
+  compliance urgent, legal/abuse high, credit/Incoterms normal,
+  discount greed high), Section 9.2 confidence blend, Section 9.3
+  handoff packets. Output verify: L7 amount allow-list, L8 blocks
+  promises, PII leaks, mask-token leftovers, delivery-date promises
+  (Desert Foods rule via parameter, never a branch).
+- P2e: buyer-facing surface. POST /v1/chat (detect, screen, mask,
+  mock-extract, validate, clarify/quote, confidence gate, verify
+  reply), script-based language detect (en/hinglish/ar/hi/ur),
+  digit folding, templates in 4 languages, real WhatsApp parsers
+  (handshake, HMAC signature, message extract).
+- P2f: shaky v0 strawman in evals/baseline_v0.py, only for honest
+  v0-vs-v1 measurement in Phase 3. Never exposed to buyers.
+
+Files added or changed:
+- Added: src/tradepilot/llm/, src/tradepilot/guardrails/
+  (llm_output, input_guards, output_guards),
+  src/tradepilot/agents/conversation.py, src/tradepilot/services/chat.py,
+  src/tradepilot/i18n/, prompts/extract.v1.md, evals/baseline_v0.py,
+  tests/test_llm.py, test_llm_output.py, test_conversation.py,
+  test_handover.py, test_chat.py, test_baseline_v0.py.
+- Changed: domain/models.py (strict schema, intent/accepts, new
+  statuses, Conversation), api/main.py (/v1/chat, /v1/webhooks),
+  channels/whatsapp.py (real parsers), config.py (LLM price fields).
+
+How to run and check it:
+- `py -m pytest -q` -> 68 passed.
+- `py -m ruff check src tests data_gen evals` -> clean.
+- `POST /v1/chat {"external_id":"b1","text":"100 bags cement"}`
+  -> outcome quote, needs_owner true, replies in buyer language.
+
+What was tested (and what was NOT executed yet):
+- Tested: provider determinism + Section 13 example ($0.00234),
+  all L1-L5 layers, state machine paths incl. stale-yes handover,
+  all handover triggers, confidence 0.95 example, L7/L8 blocks,
+  /v1/chat outcomes, WhatsApp signature verification.
+  All Mock/rule-based, no network, no real LLM, zero cost.
+- Not executed yet: eval runner (Phase 3 measures v0 vs v1),
+  live Telegram/WhatsApp sends, Postgres persistence, Docker stack.
+
+Enhancements added and why:
+- None beyond the blueprint. Only specified pieces were added.
+
+Known limitations and risks:
+- Rule-based extractor is the mock: very messy messages clarify
+  more often than an LLM would; Phase 3 evals will quantify this.
+- i18n templates need native-speaker review before buyer exposure.
+- v0 is intentionally dangerous code; it must never be wired to
+  any channel (eval harness only, clearly marked).
+
+What changed compared to the previous phase:
+- Phase 1: data + money safety. Phase 2: the agent brain around it
+  (understand, validate, converse, hand over, reply in 5 tongues).
