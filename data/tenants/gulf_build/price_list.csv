@@ -1,5 +1,49 @@
 Item Code,Description,UOM,Price (AED),Floor Price,MOQ,On Hand,Lead Days,Also Known As
-GB-CEM50,Portland Cement 50kg,BAG,18.50,16.00,50,5000,1,cement;opc cement;اسمنت
-GB-RBR12,Steel Rebar 12mm,PC,31.00,28.00,100,2000,2,rebar;steel bar;حديد
-GB-SND01,Washed Sand,TON,165.00,150.00,2,400,1,sand;رمل
-GB-BLK06,Concrete Block 6 inch,PC,3.20,2.80,500,20000,1,block;بلوك
+GB-0001,Cement 50kg,BAG,21.13,18.33,500,800,1,cement;اسمنت;opc cement
+GB-0002,Steel Rebar 12mm,PC,26.67,22.89,1,20000,1,rebar;حديد;steel bar
+GB-0003,Washed Sand,TON,178.95,159.92,50,800,2,sand;رمل
+GB-0004,Concrete Block 12 inch,PC,2.93,2.64,5,200,2,block;بلوك
+GB-0005,PVC Pipe 8mm,PC,51.92,44.42,100,5000,2,pvc pipe;drain pipe
+GB-0006,Tile Adhesive 25kg,BAG,20.84,17.87,1,5000,1,tile adhesive;tile glue
+GB-0007,Exterior Paint 20L,PC,220.17,199.15,5,1500,5,paint;emulsion
+GB-0008,Cement 50kg,BAG,20.95,18.40,10,5000,1,cement;اسمنت;opc cement
+GB-0009,Steel Rebar 10mm,PC,25.97,23.33,500,0,1,rebar;steel bar;حديد
+GB-0010,Washed Sand v2,TON,156.24,143.58,10,0,2,sand;رمل
+GB-0011,Concrete Block 12 inch,PC,2.87,2.45,2,0,1,block;بلوك
+GB-0012,PVC Pipe 16mm,PC,33.02,29.54,20,20000,2,pvc pipe;drain pipe
+GB-0013,Tile Adhesive 25kg,BAG,21.90,19.30,500,1500,1,tile adhesive;tile glue
+GB-0014,Exterior Paint 20L,PC,181.87,164.27,1,1500,3,paint;emulsion
+GB-0015,Cement 50kg v1,BAG,21.80,18.99,100,5000,5,cement;اسمنت;opc cement
+GB-0016,Steel Rebar 10mm,PC,28.19,25.25,20,5000,2,rebar;steel bar;حديد
+GB-0017,Washed Sand,TON,162.40,144.05,10,200,3,sand;رمل
+GB-0018,Concrete Block 6 inch,PC,3.34,3.04,1,1500,5,block;بلوك
+GB-0019,PVC Pipe 20mm,PC,38.06,32.38,50,1500,1,pvc pipe;drain pipe
+GB-0020,Tile Adhesive 25kg v3,BAG,26.19,23.98,100,5000,2,tile adhesive;tile glue
+GB-0021,Exterior Paint 20L,PC,181.84,161.84,1,20000,3,paint;emulsion
+GB-0022,Cement 50kg,BAG,16.90,14.58,10,5000,3,cement;opc cement;اسمنت
+GB-0023,Steel Rebar 110mm,PC,25.24,21.60,10,1500,1,rebar;حديد;steel bar
+GB-0024,Washed Sand,TON,164.86,150.17,5,800,1,sand;رمل
+GB-0025,Concrete Block 8 inch,PC,3.76,3.23,50,0,1,block;بلوك
+GB-0026,PVC Pipe 12mm,PC,36.34,32.75,500,50,3,pvc pipe;drain pipe
+GB-0027,Tile Adhesive 25kg,BAG,27.94,24.32,500,200,5,tile adhesive;tile glue
+GB-0028,Exterior Paint 20L,PC,196.44,174.31,2,0,1,paint;emulsion
+GB-0029,Cement 50kg,BAG,16.36,14.21,5,0,3,cement;opc cement;اسمنت
+GB-0030,Steel Rebar 160mm,PC,36.45,32.18,2,50,2,rebar;حديد;steel bar
+GB-0031,Washed Sand,TON,157.75,143.84,2,1500,1,sand;رمل
+GB-0032,Concrete Block 160 inch,PC,3.19,2.84,10,50,2,block;بلوك
+GB-0033,PVC Pipe 10mm,PC,57.07,50.81,50,1500,3,pvc pipe;drain pipe
+GB-0034,Tile Adhesive 25kg,BAG,22.36,20.05,20,50,3,tile adhesive;tile glue
+GB-0035,Exterior Paint 20L v3,PC,191.74,173.75,10,50,2,paint;emulsion
+GB-0036,Cement 50kg,BAG,18.69,15.94,500,5000,3,cement;اسمنت;opc cement
+GB-0037,Steel Rebar 6mm,PC,31.83,27.07,2,20000,1,rebar;steel bar;حديد
+GB-0038,Washed Sand,TON,185.27,158.49,5,1500,3,sand;رمل
+GB-0039,Concrete Block 12 inch,PC,4.09,3.59,10,200,2,block;بلوك
+GB-0040,PVC Pipe 10mm,PC,36.45,33.03,2,1500,1,pvc pipe;drain pipe
+GB-0041,Tile Adhesive 25kg,BAG,20.33,17.44,10,5000,2,tile adhesive;tile glue
+GB-0042,Exterior Paint 20L,PC,197.65,171.99,1,5000,1,paint;emulsion
+GB-0043,Cement 50kg,BAG,19.65,16.84,5,200,5,cement;اسمنت;opc cement
+GB-0044,Steel Rebar 110mm,PC,46.37,41.24,2,800,2,rebar;حديد;steel bar
+GB-0045,Washed Sand v1,TON,171.30,153.80,1,200,5,sand;رمل
+GB-0046,Concrete Block 110 inch,PC,4.08,3.50,100,1500,3,block;بلوك
+GB-0047,PVC Pipe 8mm,PC,31.07,27.85,2,0,5,pvc pipe;drain pipe
+GB-0048,Tile Adhesive 25kg,BAG,24.11,22.06,100,5000,5,tile adhesive;tile glue

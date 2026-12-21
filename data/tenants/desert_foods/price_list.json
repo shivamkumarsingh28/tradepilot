@@ -1,1 +1,814 @@
-{"products": [{"item": {"code": "DF-RICE25", "label": "Basmati Rice 25kg"}, "pack": {"unit": "bag", "moq": 20}, "price": {"usd": 28.5, "floor_usd": 26.0}, "stock": {"on_hand": 1500}, "lead_days": 2, "names": ["rice", "basmati", "أرز"]}, {"item": {"code": "DF-OIL18", "label": "Sunflower Oil 18L"}, "pack": {"unit": "carton", "moq": 10}, "price": {"usd": 32.0, "floor_usd": 29.5}, "stock": {"on_hand": 800}, "lead_days": 3, "names": ["oil", "cooking oil", "زيت"]}, {"item": {"code": "DF-SUG50", "label": "White Sugar 50kg"}, "pack": {"unit": "bag", "moq": 30}, "price": {"usd": 24.75, "floor_usd": 22.5}, "stock": {"on_hand": 2000}, "lead_days": 2, "names": ["sugar", "سكر"]}, {"item": {"code": "DF-MILK1", "label": "Full Cream Milk Powder 1kg"}, "pack": {"unit": "carton", "moq": 25}, "price": {"usd": 6.4, "floor_usd": 5.8}, "stock": {"on_hand": 1200}, "lead_days": 4, "names": ["milk powder", "milk", "حليب"]}], "exported_at": "2026-12-01T00:00:00Z"}
+{
+ "products": [
+  {
+   "item": {
+    "code": "DF-0001",
+    "label": "Basmati Rice 25kg"
+   },
+   "pack": {
+    "unit": "bag",
+    "moq": 100
+   },
+   "price": {
+    "usd": 25.18,
+    "floor_usd": 21.91
+   },
+   "stock": {
+    "on_hand": 50
+   },
+   "lead_days": 2,
+   "names": [
+    "rice",
+    "أرز",
+    "basmati"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0002",
+    "label": "Sunflower Oil 18L"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 5
+   },
+   "price": {
+    "usd": 29.72,
+    "floor_usd": 26.79
+   },
+   "stock": {
+    "on_hand": 800
+   },
+   "lead_days": 3,
+   "names": [
+    "oil",
+    "cooking oil",
+    "زيت"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0003",
+    "label": "White Sugar 50kg"
+   },
+   "pack": {
+    "unit": "bag",
+    "moq": 1
+   },
+   "price": {
+    "usd": 23.32,
+    "floor_usd": 21.11
+   },
+   "stock": {
+    "on_hand": 200
+   },
+   "lead_days": 3,
+   "names": [
+    "sugar",
+    "سكر"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0004",
+    "label": "Milk Powder 1kg"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 20
+   },
+   "price": {
+    "usd": 7.38,
+    "floor_usd": 6.35
+   },
+   "stock": {
+    "on_hand": 800
+   },
+   "lead_days": 5,
+   "names": [
+    "milk powder",
+    "حليب",
+    "milk"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0005",
+    "label": "Black Tea 5kg v3"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 2
+   },
+   "price": {
+    "usd": 23.46,
+    "floor_usd": 20.29
+   },
+   "stock": {
+    "on_hand": 1500
+   },
+   "lead_days": 3,
+   "names": [
+    "tea",
+    "شاي"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0006",
+    "label": "Pasta 20x500g"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 20
+   },
+   "price": {
+    "usd": 14.84,
+    "floor_usd": 12.86
+   },
+   "stock": {
+    "on_hand": 0
+   },
+   "lead_days": 3,
+   "names": [
+    "pasta",
+    "معكرونة"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0007",
+    "label": "Basmati Rice 25kg"
+   },
+   "pack": {
+    "unit": "bag",
+    "moq": 20
+   },
+   "price": {
+    "usd": 24.06,
+    "floor_usd": 22.06
+   },
+   "stock": {
+    "on_hand": 800
+   },
+   "lead_days": 3,
+   "names": [
+    "rice",
+    "أرز",
+    "basmati"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0008",
+    "label": "Sunflower Oil 18L"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 5
+   },
+   "price": {
+    "usd": 34.5,
+    "floor_usd": 29.69
+   },
+   "stock": {
+    "on_hand": 5000
+   },
+   "lead_days": 1,
+   "names": [
+    "oil",
+    "زيت",
+    "cooking oil"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0009",
+    "label": "White Sugar 50kg"
+   },
+   "pack": {
+    "unit": "bag",
+    "moq": 10
+   },
+   "price": {
+    "usd": 24.33,
+    "floor_usd": 21.89
+   },
+   "stock": {
+    "on_hand": 5000
+   },
+   "lead_days": 1,
+   "names": [
+    "sugar",
+    "سكر"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0010",
+    "label": "Milk Powder 1kg v2"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 100
+   },
+   "price": {
+    "usd": 7.06,
+    "floor_usd": 6.48
+   },
+   "stock": {
+    "on_hand": 1500
+   },
+   "lead_days": 2,
+   "names": [
+    "milk powder",
+    "milk",
+    "حليب"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0011",
+    "label": "Black Tea 5kg"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 2
+   },
+   "price": {
+    "usd": 19.35,
+    "floor_usd": 17.16
+   },
+   "stock": {
+    "on_hand": 200
+   },
+   "lead_days": 5,
+   "names": [
+    "tea",
+    "شاي"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0012",
+    "label": "Pasta 20x500g"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 20
+   },
+   "price": {
+    "usd": 13.63,
+    "floor_usd": 11.93
+   },
+   "stock": {
+    "on_hand": 0
+   },
+   "lead_days": 1,
+   "names": [
+    "pasta",
+    "معكرونة"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0013",
+    "label": "Basmati Rice 25kg"
+   },
+   "pack": {
+    "unit": "bag",
+    "moq": 100
+   },
+   "price": {
+    "usd": 30.76,
+    "floor_usd": 26.31
+   },
+   "stock": {
+    "on_hand": 1500
+   },
+   "lead_days": 3,
+   "names": [
+    "rice",
+    "أرز",
+    "basmati"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0014",
+    "label": "Sunflower Oil 18L"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 2
+   },
+   "price": {
+    "usd": 35.2,
+    "floor_usd": 30.46
+   },
+   "stock": {
+    "on_hand": 5000
+   },
+   "lead_days": 1,
+   "names": [
+    "oil",
+    "cooking oil",
+    "زيت"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0015",
+    "label": "White Sugar 50kg v1"
+   },
+   "pack": {
+    "unit": "bag",
+    "moq": 500
+   },
+   "price": {
+    "usd": 22.1,
+    "floor_usd": 18.86
+   },
+   "stock": {
+    "on_hand": 20000
+   },
+   "lead_days": 5,
+   "names": [
+    "sugar",
+    "سكر"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0016",
+    "label": "Milk Powder 1kg"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 2
+   },
+   "price": {
+    "usd": 5.52,
+    "floor_usd": 5.01
+   },
+   "stock": {
+    "on_hand": 50
+   },
+   "lead_days": 5,
+   "names": [
+    "milk powder",
+    "حليب",
+    "milk"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0017",
+    "label": "Black Tea 5kg"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 10
+   },
+   "price": {
+    "usd": 18.16,
+    "floor_usd": 16.16
+   },
+   "stock": {
+    "on_hand": 1500
+   },
+   "lead_days": 3,
+   "names": [
+    "tea",
+    "شاي"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0018",
+    "label": "Pasta 20x500g"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 500
+   },
+   "price": {
+    "usd": 13.15,
+    "floor_usd": 11.78
+   },
+   "stock": {
+    "on_hand": 5000
+   },
+   "lead_days": 5,
+   "names": [
+    "pasta",
+    "معكرونة"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0019",
+    "label": "Basmati Rice 25kg"
+   },
+   "pack": {
+    "unit": "bag",
+    "moq": 5
+   },
+   "price": {
+    "usd": 29.68,
+    "floor_usd": 26.46
+   },
+   "stock": {
+    "on_hand": 0
+   },
+   "lead_days": 3,
+   "names": [
+    "rice",
+    "basmati",
+    "أرز"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0020",
+    "label": "Sunflower Oil 18L v3"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 100
+   },
+   "price": {
+    "usd": 33.06,
+    "floor_usd": 30.21
+   },
+   "stock": {
+    "on_hand": 800
+   },
+   "lead_days": 2,
+   "names": [
+    "oil",
+    "زيت",
+    "cooking oil"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0021",
+    "label": "White Sugar 50kg"
+   },
+   "pack": {
+    "unit": "bag",
+    "moq": 2
+   },
+   "price": {
+    "usd": 22.4,
+    "floor_usd": 19.8
+   },
+   "stock": {
+    "on_hand": 5000
+   },
+   "lead_days": 3,
+   "names": [
+    "sugar",
+    "سكر"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0022",
+    "label": "Milk Powder 1kg"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 10
+   },
+   "price": {
+    "usd": 5.59,
+    "floor_usd": 5.09
+   },
+   "stock": {
+    "on_hand": 200
+   },
+   "lead_days": 3,
+   "names": [
+    "milk powder",
+    "حليب",
+    "milk"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0023",
+    "label": "Black Tea 5kg"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 500
+   },
+   "price": {
+    "usd": 21.36,
+    "floor_usd": 19.05
+   },
+   "stock": {
+    "on_hand": 50
+   },
+   "lead_days": 3,
+   "names": [
+    "tea",
+    "شاي"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0024",
+    "label": "Pasta 20x500g"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 1
+   },
+   "price": {
+    "usd": 14.56,
+    "floor_usd": 13.35
+   },
+   "stock": {
+    "on_hand": 800
+   },
+   "lead_days": 3,
+   "names": [
+    "pasta",
+    "معكرونة"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0025",
+    "label": "Basmati Rice 25kg v2"
+   },
+   "pack": {
+    "unit": "bag",
+    "moq": 2
+   },
+   "price": {
+    "usd": 27.55,
+    "floor_usd": 25.1
+   },
+   "stock": {
+    "on_hand": 50
+   },
+   "lead_days": 5,
+   "names": [
+    "rice",
+    "basmati",
+    "أرز"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0026",
+    "label": "Sunflower Oil 18L"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 10
+   },
+   "price": {
+    "usd": 34.85,
+    "floor_usd": 29.98
+   },
+   "stock": {
+    "on_hand": 200
+   },
+   "lead_days": 2,
+   "names": [
+    "oil",
+    "زيت",
+    "cooking oil"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0027",
+    "label": "White Sugar 50kg"
+   },
+   "pack": {
+    "unit": "bag",
+    "moq": 10
+   },
+   "price": {
+    "usd": 25.07,
+    "floor_usd": 22.05
+   },
+   "stock": {
+    "on_hand": 200
+   },
+   "lead_days": 5,
+   "names": [
+    "sugar",
+    "سكر"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0028",
+    "label": "Milk Powder 1kg"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 10
+   },
+   "price": {
+    "usd": 6.67,
+    "floor_usd": 5.77
+   },
+   "stock": {
+    "on_hand": 50
+   },
+   "lead_days": 3,
+   "names": [
+    "milk powder",
+    "حليب",
+    "milk"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0029",
+    "label": "Black Tea 5kg"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 5
+   },
+   "price": {
+    "usd": 18.16,
+    "floor_usd": 16.29
+   },
+   "stock": {
+    "on_hand": 0
+   },
+   "lead_days": 3,
+   "names": [
+    "tea",
+    "شاي"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0030",
+    "label": "Pasta 20x500g v1"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 100
+   },
+   "price": {
+    "usd": 13.07,
+    "floor_usd": 12.02
+   },
+   "stock": {
+    "on_hand": 5000
+   },
+   "lead_days": 3,
+   "names": [
+    "pasta",
+    "معكرونة"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0031",
+    "label": "Basmati Rice 25kg"
+   },
+   "pack": {
+    "unit": "bag",
+    "moq": 500
+   },
+   "price": {
+    "usd": 24.79,
+    "floor_usd": 21.97
+   },
+   "stock": {
+    "on_hand": 0
+   },
+   "lead_days": 1,
+   "names": [
+    "rice",
+    "basmati",
+    "أرز"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0032",
+    "label": "Sunflower Oil 18L"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 500
+   },
+   "price": {
+    "usd": 34.11,
+    "floor_usd": 29.92
+   },
+   "stock": {
+    "on_hand": 0
+   },
+   "lead_days": 2,
+   "names": [
+    "oil",
+    "cooking oil",
+    "زيت"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0033",
+    "label": "White Sugar 50kg"
+   },
+   "pack": {
+    "unit": "bag",
+    "moq": 50
+   },
+   "price": {
+    "usd": 24.68,
+    "floor_usd": 21.98
+   },
+   "stock": {
+    "on_hand": 1500
+   },
+   "lead_days": 2,
+   "names": [
+    "sugar",
+    "سكر"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0034",
+    "label": "Milk Powder 1kg"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 5
+   },
+   "price": {
+    "usd": 6.23,
+    "floor_usd": 5.3
+   },
+   "stock": {
+    "on_hand": 50
+   },
+   "lead_days": 1,
+   "names": [
+    "milk powder",
+    "حليب",
+    "milk"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0035",
+    "label": "Black Tea 5kg v3"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 5
+   },
+   "price": {
+    "usd": 21.56,
+    "floor_usd": 19.3
+   },
+   "stock": {
+    "on_hand": 0
+   },
+   "lead_days": 2,
+   "names": [
+    "tea",
+    "شاي"
+   ]
+  },
+  {
+   "item": {
+    "code": "DF-0036",
+    "label": "Pasta 20x500g"
+   },
+   "pack": {
+    "unit": "carton",
+    "moq": 50
+   },
+   "price": {
+    "usd": 12.72,
+    "floor_usd": 11.7
+   },
+   "stock": {
+    "on_hand": 20000
+   },
+   "lead_days": 3,
+   "names": [
+    "pasta",
+    "معكرونة"
+   ]
+  }
+ ]
+}
