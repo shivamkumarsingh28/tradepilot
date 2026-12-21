@@ -16,6 +16,9 @@ class Settings:
     catalog_path: str = os.getenv("CATALOG_PATH", "data/sample/catalog.csv")
     owner_api_key: str = os.getenv("OWNER_API_KEY", "")
     llm_provider: str = os.getenv("LLM_PROVIDER", "mock")
+    llm_model: str = os.getenv("LLM_MODEL", "")
+    llm_price_in_per_mtok: float = float(os.getenv("LLM_PRICE_IN_PER_MTOK", "0"))
+    llm_price_out_per_mtok: float = float(os.getenv("LLM_PRICE_OUT_PER_MTOK", "0"))
     telegram_bot_token: str = os.getenv("TELEGRAM_BOT_TOKEN", "")
 
 
