@@ -1,0 +1,40 @@
+tenant_id: emirates_tech
+display_name: Emirates Tech Supplies LLC
+languages: [en, ar, hi, ur]
+currency: USD
+fx_to_aed: 3.6725
+seller:
+  name: Emirates Tech Supplies LLC
+  trn: "<TRN>"
+  address: Jebel Ali Industrial, Dubai
+policies:
+  max_discount_pct: 10
+  escalate_above_pct: 18
+  owner_review_above_aed: 100000
+  payment_terms_days: 30
+  quote_valid_days: 14
+rules:
+  forbid_delivery_date_promise: false
+data_source:
+  type: csv_semicolon
+  path: data/tenants/emirates_tech/price_list.csv
+  delimiter: ";"
+  decimal_comma: true
+  field_map:
+    sku: Artikelnummer
+    name: Bezeichnung
+    unit: Einheit
+    unit_price: Preis USD
+    min_price: Mindestpreis USD
+    min_order_qty: Mindestmenge
+    stock_qty: Bestand
+    lead_time_days: Liefertage
+    aliases: Aliase
+  unit_map:
+    STK: pcs
+    STUECK: pcs
+    PCS: pcs
+api_key_env: EMIRATES_TECH_API_KEY
+llm:
+  routing: {simple: small-model, complex: large-model}
+  daily_llm_budget_usd: 5

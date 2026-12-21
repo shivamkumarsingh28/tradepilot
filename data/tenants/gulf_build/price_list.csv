@@ -1,0 +1,49 @@
+Item Code,Description,UOM,Price (AED),Floor Price,MOQ,On Hand,Lead Days,Also Known As
+GB-0001,Cement 50kg Standard 1,BAG,19.14,16.43,2,20000,1,cement;اسمنت;opc cement
+GB-0002,Steel Rebar 8mm Premium 2,PC,39.28,33.60,50,20000,3,rebar;steel bar;حديد
+GB-0003,Washed Sand Economy 3,TON,165.98,147.26,500,0,2,sand;رمل
+GB-0004,Concrete Block 110 inch Standard 4,PC,4.12,3.68,1,800,3,block;بلوك
+GB-0005,PVC Pipe 110mm Plus 5,PC,52.33,45.75,5,50,1,pvc pipe;drain pipe
+GB-0006,Tile Adhesive 25kg Premium 6,BAG,21.30,18.31,500,200,2,tile adhesive;tile glue
+GB-0007,Exterior Paint 20L Economy 7,PC,201.13,171.51,1,1500,5,paint;emulsion
+GB-0008,Cement 50kg Economy 8,BAG,17.38,15.14,1,800,3,cement;اسمنت;opc cement
+GB-0009,Steel Rebar 110mm Premium 9,PC,27.01,23.02,1,20000,3,rebar;حديد;steel bar
+GB-0010,Washed Sand Premium 10,TON,180.92,154.59,50,50,2,sand;رمل
+GB-0011,Concrete Block 6 inch Plus 11,PC,2.73,2.42,2,5000,5,block;بلوك
+GB-0012,PVC Pipe 160mm Plus 12,PC,50.59,43.51,5,800,1,pvc pipe;drain pipe
+GB-0013,Tile Adhesive 25kg Premium 13,BAG,24.84,22.12,2,1500,1,tile adhesive;tile glue
+GB-0014,Exterior Paint 20L Premium 14,PC,199.88,179.95,500,50,3,paint;emulsion
+GB-0015,Cement 50kg Economy 15,BAG,17.76,15.16,50,800,2,cement;opc cement;اسمنت
+GB-0016,Steel Rebar 160mm Standard 16,PC,45.31,38.78,5,0,5,rebar;حديد;steel bar
+GB-0017,Washed Sand Premium 17,TON,142.36,126.56,10,200,5,sand;رمل
+GB-0018,Concrete Block 160 inch Economy 18,PC,2.78,2.40,100,200,3,block;بلوك
+GB-0019,PVC Pipe 10mm Standard 19,PC,45.13,38.86,5,1500,2,pvc pipe;drain pipe
+GB-0020,Tile Adhesive 25kg Standard 20,BAG,24.45,22.33,1,200,3,tile adhesive;tile glue
+GB-0021,Exterior Paint 20L Economy 21,PC,217.60,187.36,20,50,3,paint;emulsion
+GB-0022,Cement 50kg Premium 22,BAG,19.10,17.08,5,1500,2,cement;opc cement;اسمنت
+GB-0023,Steel Rebar 160mm Standard 23,PC,46.55,42.60,20,200,5,rebar;steel bar;حديد
+GB-0024,Washed Sand Plus 24,TON,174.44,158.40,5,5000,5,sand;رمل
+GB-0025,Concrete Block 8 inch Premium 25,PC,2.88,2.56,500,50,2,block;بلوك
+GB-0026,PVC Pipe 10mm Premium 26,PC,39.76,33.88,10,5000,3,pvc pipe;drain pipe
+GB-0027,Tile Adhesive 25kg Standard 27,BAG,20.57,18.20,10,5000,2,tile adhesive;tile glue
+GB-0028,Exterior Paint 20L Economy 28,PC,239.54,206.81,1,5000,1,paint;emulsion
+GB-0029,Cement 50kg Plus 29,BAG,16.58,15.16,20,1500,5,cement;اسمنت;opc cement
+GB-0030,Steel Rebar 110mm Plus 30,PC,37.48,32.82,100,20000,2,rebar;حديد;steel bar
+GB-0031,Washed Sand Economy 31,TON,153.54,141.20,2,800,5,sand;رمل
+GB-0032,Concrete Block 20 inch Plus 32,PC,3.52,3.06,1,1500,5,block;بلوك
+GB-0033,PVC Pipe 6mm Plus 33,PC,31.65,28.04,100,5000,5,pvc pipe;drain pipe
+GB-0034,Tile Adhesive 25kg Standard 34,BAG,26.17,23.76,100,50,5,tile adhesive;tile glue
+GB-0035,Exterior Paint 20L Standard 35,PC,213.37,181.57,1,20000,1,paint;emulsion
+GB-0036,Cement 50kg Standard 36,BAG,21.89,19.67,20,5000,3,cement;اسمنت;opc cement
+GB-0037,Steel Rebar 110mm Economy 37,PC,30.34,27.15,20,200,3,rebar;steel bar;حديد
+GB-0038,Washed Sand Premium 38,TON,167.70,147.65,10,5000,1,sand;رمل
+GB-0039,Concrete Block 10 inch Plus 39,PC,2.97,2.69,20,200,5,block;بلوك
+GB-0040,PVC Pipe 16mm Premium 40,PC,34.73,30.43,100,800,2,pvc pipe;drain pipe
+GB-0041,Tile Adhesive 25kg Economy 41,BAG,27.08,23.60,5,20000,5,tile adhesive;tile glue
+GB-0042,Exterior Paint 20L Standard 42,PC,215.86,185.14,1,50,1,paint;emulsion
+GB-0043,Cement 50kg Standard 43,BAG,21.35,18.97,2,20000,2,cement;opc cement;اسمنت
+GB-0044,Steel Rebar 16mm Economy 44,PC,30.51,26.08,2,800,1,rebar;steel bar;حديد
+GB-0045,Washed Sand Standard 45,TON,182.20,158.44,500,5000,3,sand;رمل
+GB-0046,Concrete Block 160 inch Standard 46,PC,4.05,3.54,20,0,1,block;بلوك
+GB-0047,PVC Pipe 12mm Economy 47,PC,38.57,34.95,20,1500,2,pvc pipe;drain pipe
+GB-0048,Tile Adhesive 25kg Premium 48,BAG,25.70,22.47,5,20000,5,tile adhesive;tile glue

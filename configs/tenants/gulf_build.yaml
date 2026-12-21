@@ -1,0 +1,38 @@
+tenant_id: gulf_build
+display_name: Gulf Build Trading LLC
+languages: [en, ar, hi, ur]
+currency: AED
+fx_to_aed: 1
+seller:
+  name: Gulf Build Trading LLC
+  trn: "<TRN>"
+  address: Al Quoz, Dubai
+policies:
+  max_discount_pct: 8
+  escalate_above_pct: 15
+  owner_review_above_aed: 50000
+  payment_terms_days: 30
+  quote_valid_days: 7
+rules:
+  forbid_delivery_date_promise: false
+data_source:
+  type: csv
+  path: data/tenants/gulf_build/price_list.csv
+  field_map:
+    sku: Item Code
+    name: Description
+    unit: UOM
+    unit_price: Price (AED)
+    min_price: Floor Price
+    min_order_qty: MOQ
+    stock_qty: On Hand
+    lead_time_days: Lead Days
+    aliases: Also Known As
+  unit_map:
+    BAG: bag
+    PC: pcs
+    TON: ton
+api_key_env: GULF_BUILD_API_KEY
+llm:
+  routing: {simple: small-model, complex: large-model}
+  daily_llm_budget_usd: 5

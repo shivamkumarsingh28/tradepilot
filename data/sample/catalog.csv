@@ -1,0 +1,8 @@
+sku,name,unit,unit_price,min_price,min_order_qty,stock_qty,lead_time_days,aliases
+CEM-50,Portland Cement 50kg,bag,18.50,16.00,50,5000,1,cement;opc cement;portland cement
+RBR-12,Steel Rebar 12mm,pcs,31.00,28.00,100,2000,2,rebar;steel bar;12mm rebar;tmt bar
+SND-01,Washed Sand,ton,45.00,40.00,5,300,1,sand;washed sand;building sand
+BLK-06,Concrete Block 6 inch,pcs,3.20,2.80,500,20000,1,block;blocks;6 inch block;concrete block
+PVC-110,PVC Pipe 110mm,pcs,42.00,37.00,10,800,2,pvc pipe;110mm pipe;drain pipe
+PNT-20,Exterior Emulsion Paint 20L,bucket,215.00,195.00,5,150,3,paint;emulsion;exterior paint
+ADH-25,Tile Adhesive 25kg,bag,24.00,21.00,20,1200,1,tile adhesive;adhesive;tile glue

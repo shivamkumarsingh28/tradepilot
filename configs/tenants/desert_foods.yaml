@@ -1,0 +1,37 @@
+tenant_id: desert_foods
+display_name: Desert Foods Trading LLC
+languages: [en, ar, hi, ur]
+currency: USD
+fx_to_aed: 3.6725
+seller:
+  name: Desert Foods Trading LLC
+  trn: "<TRN>"
+  address: Al Ras, Deira, Dubai
+policies:
+  max_discount_pct: 5
+  escalate_above_pct: 12
+  owner_review_above_aed: 40000
+  payment_terms_days: 15
+  quote_valid_days: 7
+rules:
+  forbid_delivery_date_promise: true
+data_source:
+  type: json
+  path: data/tenants/desert_foods/price_list.json
+  field_map:
+    sku: item.code
+    name: item.label
+    unit: pack.unit
+    unit_price: price.usd
+    min_price: price.floor_usd
+    min_order_qty: pack.moq
+    stock_qty: stock.on_hand
+    lead_time_days: lead_days
+    aliases: names
+  unit_map:
+    bag: bag
+    carton: carton
+api_key_env: DESERT_FOODS_API_KEY
+llm:
+  routing: {simple: small-model, complex: large-model}
+  daily_llm_budget_usd: 5
