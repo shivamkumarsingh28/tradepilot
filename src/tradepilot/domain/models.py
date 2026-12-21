@@ -57,12 +57,18 @@ class Quote(BaseModel):
 
 
 class ExtractedItem(BaseModel):
+    model_config = {"extra": "forbid"}
+
     raw_text: str
     qty: Optional[Decimal] = None
     unit: Optional[str] = None
 
 
 class ExtractedInquiry(BaseModel):
-    items: list[ExtractedItem] = Field(default_factory=list)
+    model_config = {"extra": "forbid"}
+
+    intent: str = "new_request"
+    items: list[ExtractedItem] = Field(default_factory=list, max_length=20)
     discount_request_pct: Optional[Decimal] = None
     delivery_note: Optional[str] = None
+    accepts: bool = False
