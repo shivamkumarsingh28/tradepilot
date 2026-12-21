@@ -25,9 +25,15 @@ class DiscountPolicy:
     escalate_above_pct: Decimal = Decimal("15")
 
     def evaluate(self, requested_pct: Decimal | None) -> Decision:
-        if requested_pct is None or requested_pct <= 0:
+        if requested_pct is None:
             return Decision(Action.ACCEPT, Decimal("0"), "No discount requested.")
+        if isinstance(requested_pct, bool) or isinstance(requested_pct, float):
+            raise TypeError("requested_pct must be Decimal, int or str.")
         requested = Decimal(requested_pct)
+        if not requested.is_finite():
+            raise ValueError("requested_pct must be finite.")
+        if requested <= 0:
+            return Decision(Action.ACCEPT, Decimal("0"), "No discount requested.")
         if requested <= self.max_discount_pct:
             return Decision(Action.ACCEPT, requested, "Within discount limit.")
         if requested <= self.escalate_above_pct:

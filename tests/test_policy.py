@@ -22,3 +22,13 @@ def test_far_above_limit_escalates_but_never_exceeds_cap():
 
 def test_none_means_no_discount():
     assert P.evaluate(None).approved_pct == Decimal("0")
+
+
+def test_never_exceeds_cap_or_floor_limits():
+    import pytest
+
+    for asked in ["0", "-5", "8", "8.0001", "15", "15.0001", "40", "100"]:
+        d = P.evaluate(Decimal(asked))
+        assert d.approved_pct <= P.max_discount_pct
+    with pytest.raises((TypeError, ValueError)):
+        P.evaluate(1.5)  # type: ignore[arg-type]
