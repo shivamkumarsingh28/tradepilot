@@ -5,6 +5,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src ./src
 COPY ui ./ui
 COPY data ./data
+COPY configs ./configs
+COPY prompts ./prompts
 RUN pip install --no-cache-dir --no-deps -e . \
  && useradd -m appuser && chown -R appuser:appuser /app
 USER appuser
