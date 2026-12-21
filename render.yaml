@@ -1,14 +1,13 @@
-"""Render blueprint: TradePilot API (web) + owner console (web).
-
-Free-tier friendly: no Postgres/Redis addons needed (prototype uses the
-in-memory store; db/schema.sql is the Phase-5 target). Mock LLM by default,
-so no paid API keys are required.
-
-Set these in the Render dashboard (Environment tab):
-  OWNER_API_KEY  ADMIN_API_KEY  APP_SECRET   (generate: openssl rand -hex 32)
-Optional: TELEGRAM_BOT_TOKEN, LLM_PROVIDER/LLM_MODEL/LLM_API_KEY + prices.
-Never commit real values; .env stays local only.
-"""
+# Render blueprint: TradePilot API (web) + owner console (web).
+#
+# Free-tier friendly: no Postgres/Redis addons needed (prototype uses the
+# in-memory store; db/schema.sql is the Phase-5 target). Mock LLM by default,
+# so no paid API keys are required.
+#
+# Set these in the Render dashboard (Environment tab):
+#   OWNER_API_KEY  ADMIN_API_KEY  APP_SECRET   (generate: openssl rand -hex 32)
+# Optional: TELEGRAM_BOT_TOKEN, LLM_PROVIDER/LLM_MODEL/LLM_API_KEY + prices.
+# Never commit real values; .env stays local only.
 services:
   - type: web
     name: tradepilot-api
