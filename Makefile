@@ -13,13 +13,13 @@ logs: ## Tail logs from all services
 	docker compose logs -f
 
 test: ## Run the pytest suite (Mock LLM only, no network, no cost)
-	py -m pytest -q
+	python -m pytest -q
 
 lint: ## Ruff lint over source and tests
-	py -m ruff check src tests
+	python -m ruff check src tests data_gen evals
 
 eval: ## Full eval suite: v0 vs v1 on golden.jsonl -> console table + reports + docs
-	py evals/run_eval.py
+	python evals/run_eval.py
 
 migrate: ## Database migrations (arrive with SQLAlchemy+Alembic in Phase 1)
 	echo "Migration tooling arrives in Phase 1 - not executed yet."

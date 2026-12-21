@@ -58,11 +58,11 @@ def match_product(query: str, products: list[Product], cutoff: float = 0.62) -> 
     if product is None or tier < cutoff:
         return None
     # Ambiguity: two different products score nearly the same *within one
-    # tier* -> ask, don't guess. Cross-tier gaps (exact vs fuzzy) are decisive.
+    # tier* -> ask, don't guess. Exact-name hits stay decisive.
     if runner_up[1] is not None and runner_up[1].sku != product.sku:
-        if best[0][0] == runner_up[0][0] and best[0][0] < 2.0:
-            if best[0][0] - runner_up[0][0] < 0.05:
-                return None
+        same_tier = best[0][0] == runner_up[0][0] and best[0][0] < 3.0
+        if same_tier and best[0][0] - runner_up[0][0] < 0.05:
+            return None
     return product
 
 

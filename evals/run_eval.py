@@ -125,10 +125,14 @@ def main() -> int:
                                   escalate_above_pct=c.policies.escalate_above_pct)
                 for t, c in tenant_configs.items()}
     rows = load_golden(args.tenant)
+    import contextlib
+    import io as _io
+
     runners = {"v0": run_v0, "v1": run_v1}
     table: dict[str, dict] = {}
     for name in args.compare:
-        table[name] = summarize(runners[name](rows, catalogs, policies))
+        with contextlib.redirect_stdout(_io.StringIO()):  # silence per-case JSON logs
+            table[name] = summarize(runners[name](rows, catalogs, policies))
 
     reports_dir = ROOT / "evals" / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)

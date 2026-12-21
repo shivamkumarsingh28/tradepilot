@@ -14,6 +14,26 @@ from ..domain.pricing import price_line, totals
 from ..security.pii import mask_text
 from .extractor import Extractor, RuleBasedExtractor
 
+# Canonical unit families: buyer wording maps into one family; cross-family
+# quantities (tons for bag goods) must clarify, never silently convert.
+UNIT_FAMILIES = {
+    "bag": "mass-pack", "bags": "mass-pack", "bori": "mass-pack",
+    "pcs": "count", "pc": "count", "piece": "count", "pieces": "count",
+    "kg": "mass", "ton": "mass", "tons": "mass", "tonne": "mass", "tonnes": "mass",
+    "box": "pack", "boxes": "pack", "bucket": "pack", "buckets": "pack",
+    "carton": "pack", "cartons": "pack", "roll": "pack", "rolls": "pack",
+    "l": "volume", "ltr": "volume", "litre": "volume", "liter": "volume",
+    "m": "length", "meter": "length", "metre": "length",
+}
+
+
+def _units_conflict(asked: str, catalog_unit: str) -> bool:
+    asked_family = UNIT_FAMILIES.get(asked.lower())
+    catalog_family = UNIT_FAMILIES.get(catalog_unit.lower())
+    if asked_family is None or catalog_family is None:
+        return False  # unknown wording -> matcher/clarify path decides, not us
+    return asked_family != catalog_family
+
 
 def handle_inquiry(
     text: str,
@@ -48,6 +68,11 @@ def handle_inquiry(
             continue
         if item.qty is None:
             quote.questions.append(f"How many {product.unit} of {product.name} do you need?")
+            continue
+        if item.unit and _units_conflict(item.unit, product.unit):
+            quote.questions.append(
+                f"'{product.name}' is sold per {product.unit}, not {item.unit}. "
+                f"How many {product.unit} do you need?")
             continue
         line = price_line(product, item.qty, decision.approved_pct)
         quote.lines.append(line)

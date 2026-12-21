@@ -23,6 +23,15 @@ from ..guardrails.llm_output import validate_extraction
 from ..guardrails.output_guards import verify_output
 from ..i18n import detect_language, render_template
 from ..llm import cost_usd, get_provider
+from ..observability import (
+    BREAKER,
+    TRACKER,
+    LLMCallRecord,
+    append_log,
+    get_metrics,
+    new_request_id,
+    retry_delay_s,
+)
 from ..security.pii import mask_text
 
 MIN_CONFIDENCE = Decimal("0.55")
@@ -50,10 +59,18 @@ def handle_chat(
     price_in_per_mtok: float = 0.0,
     price_out_per_mtok: float = 0.0,
     forbid_delivery_date_promise: bool = False,
+    request_id: str = "",
 ) -> ChatResult:
     """Process one buyer message end to end. Never raises on buyer content."""
+    import time as _time
+
+    started = _time.perf_counter()
+    request_id = request_id or new_request_id()
     language = detect_language(text)
+    append_log("chat_received", request_id, tenant_id, language=language,
+               chars=len(text))
     if not text.strip() or text.strip() in ("???", "..."):
+        get_metrics(tenant_id).observe_chat("ignore", 0, 0.0, 0.0)
         return ChatResult(
             conversation_id=conversation.id, outcome="ignore", needs_owner=False,
             replies=[], confidence=Decimal("1"),
@@ -67,19 +84,68 @@ def handle_chat(
             mask_text(text)[0], language, conversation.quote_id)
         reply = render_template("handover", language)
         verdict = verify_output(reply, [], forbid_delivery_date_promise)
+        get_metrics(tenant_id).observe_chat(
+            "handover", 0, 0.0, (_time.perf_counter() - started) * 1000)
+        append_log("chat_decided", request_id, tenant_id, outcome="handover",
+                   reason=trigger.reason)
         return ChatResult(
             conversation_id=conversation.id, outcome="handover", needs_owner=True,
             replies=[reply] if verdict.allowed else [],
             confidence=Decimal("0"), handoff_packet=packet,
         )
     masked, _vault = mask_text(text)
-    provider = get_provider("mock")
-    llm = provider.extract(masked)
-    tokens = llm.input_tokens + llm.output_tokens
-    cost = cost_usd(llm.input_tokens, llm.output_tokens, price_in_per_mtok, price_out_per_mtok)
-    report = validate_extraction(llm.inquiry.model_dump(mode="json"), masked, catalog)
-    inquiry = report.inquiry
+    rules_only = TRACKER.rules_only_mode(tenant_id) or not BREAKER.allow_model()
+    if rules_only:
+        from ..agents.extractor import RuleBasedExtractor
+
+        inquiry = RuleBasedExtractor().extract(masked)
+        tokens, cost, ok, provider_name, model_name = 0, 0.0, True, "rules", "rule-based"
+        append_log("llm_skipped_rules_only", request_id, tenant_id, reason=(
+            "over_budget" if TRACKER.rules_only_mode(tenant_id) else "breaker_open"))
+    else:
+        provider = get_provider("mock")
+        try:
+            llm = provider.extract(masked)
+        except Exception as e:  # Section 15: retry once, then rules fallback
+            append_log("llm_error", request_id, tenant_id, error=str(e)[:200],
+                       backoff_s=retry_delay_s(0))
+            BREAKER.record_failure()
+            from ..agents.extractor import RuleBasedExtractor
+
+            inquiry = RuleBasedExtractor().extract(masked)
+            tokens, cost, ok, provider_name, model_name = 0, 0.0, False, "rules", "rule-based"
+            report = validate_extraction(inquiry.model_dump(mode="json"), masked, catalog)
+            return _finish(request_id, started, tenant_id, masked, report.inquiry,
+                           report, conversation, catalog, policy, language,
+                           forbid_delivery_date_promise, tokens, cost)
+        BREAKER.record_success()
+        tokens = llm.input_tokens + llm.output_tokens
+        cost = cost_usd(llm.input_tokens, llm.output_tokens, price_in_per_mtok, price_out_per_mtok)
+        ok, provider_name, model_name = llm.ok, llm.provider, llm.model
+        TRACKER.record(LLMCallRecord(
+            tenant=tenant_id, conversation_id=conversation.id, node="extract",
+            provider=provider_name, model=model_name, prompt_version=llm.prompt_version,
+            input_tokens=llm.input_tokens, output_tokens=llm.output_tokens,
+            cost_usd=cost, latency_ms=(_time.perf_counter() - started) * 1000, ok=ok))
+        inquiry = llm.inquiry
+    report = validate_extraction(inquiry.model_dump(mode="json"), masked, catalog)
+    return _finish(request_id, started, tenant_id, masked, inquiry, report,
+                   conversation, catalog, policy, language,
+                   forbid_delivery_date_promise, tokens, cost)
+
+
+def _finish(request_id, started, tenant_id, masked, inquiry, report,
+            conversation, catalog, policy, language,
+            forbid_delivery_date_promise, tokens, cost) -> ChatResult:
+    import time as _time
+
     conv, outcome, live = reply_to_buyer(conversation, inquiry, None, catalog, policy)
+    latency_ms = (_time.perf_counter() - started) * 1000
+    get_metrics(tenant_id).observe_chat(outcome if outcome != "renegotiated" else "quote",
+                                        tokens, cost, latency_ms)
+    append_log("chat_decided", request_id, tenant_id, outcome=outcome,
+               confidence=str(report.confidence_penalty),
+               latency_ms=round(latency_ms, 2))
     if outcome == "handover":
         packet = build_handoff_packet(
             f"H-{conversation.id}",

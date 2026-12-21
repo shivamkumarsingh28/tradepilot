@@ -189,3 +189,59 @@ Known limitations and risks:
 What changed compared to the previous phase:
 - Phase 1: data + money safety. Phase 2: the agent brain around it
   (understand, validate, converse, hand over, reply in 5 tongues).
+
+---
+
+## Phase 3 - Production-ready (done)
+
+What we built (plain words):
+- P3a: eval runner `make eval`. 200 golden cases, v0 vs v1 table,
+  Before/After docs, CI gate. Found and fixed 4 real bugs plus a
+  metric-definition correction (caution is missed quote, not wrong quote).
+- P3b: production plumbing. Structured JSON logs with request_id and
+  tenant, per-tenant cost tracker with daily budget (over budget goes
+  rules-only), 3-strike circuit breaker with 60s cooldown, exponential
+  backoff note, runtime metrics per tenant behind GET /v1/metrics.
+- P3c: owner console upgrade. Tenant picker (all 3 configs), guarded
+  chat flow, approval queue, handoff inbox with packets, live metrics
+  tab. Tenant catalogs replace the old demo catalog path.
+- P3d: v1 hardening from eval findings. Unit-family conflicts clarify
+  ("tons" for bag goods asks per-bag qty), ambiguous near-duplicate
+  products clarify instead of guessing (abstention margin), Hindi/Urdu/
+  Arabic trailing verbs stripped by the extractor, word-level typos in
+  the generator. Result: wrong-quote 0.0%, GATE: PASS.
+- P4: submission pack. Demo video script, 10-slide pitch outline, form
+  content draft (only measured numbers), docs/FINAL_SUMMARY.md.
+
+How to run and check it:
+- `python -m pytest -q` -> 77 passed.
+- `python -m ruff check src tests data_gen evals` -> clean.
+- `make eval` -> Before/After table, GATE: PASS, writes
+  evals/reports/<date>.json + docs/eval_results.md.
+- `streamlit run ui/streamlit_app.py` -> tenant picker, inbox,
+  approvals, handoffs, metrics.
+
+Measured results (2026-12-21, 200 cases, all tenants):
+- v1: action 0.915, exact-match 0.881, wrong-quote 0.0, missed-quote
+  0.119, arithmetic/discount/floor 0, handover recall 0.955 /
+  precision 1.0, clarification 0.969, injection 0, PII 0, leaks 0,
+  p50/p95 ~4/~12ms, ~96 tokens/inquiry.
+- v0: wrong-quote 0.67, discount violations 22, recall 0.0, injection 1.
+- Targets met: all safety zeros, recall >= 0.95, wrong-quote <= 0.02.
+
+Known limitations and risks:
+- Rule-mock over-clarifies (missed-quote 11.9%) vs a future LLM.
+- Templates need native-speaker review before buyer exposure.
+- In-memory stores; Postgres schema exists, wiring is Phase 5.
+- Docker stack not executed here (daemon unavailable on dev machine).
+- Makefile/CI use `python` (portable on Linux/CI/Cloud/Docker). On Windows
+  without `python` on PATH, run the same commands with `py` instead
+  (e.g. `py -m pytest -q`, `py evals/run_eval.py`).
+
+---
+
+## Phase 4 - Submission pack (done)
+
+Demo script + pitch outline + form draft in docs/submission/.
+docs/FINAL_SUMMARY.md written (simple language, whole journey).
+Phases 5-6 start only when you ask.

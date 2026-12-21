@@ -10,6 +10,7 @@ from ..config import get_settings
 from ..domain.catalog import load_catalog
 from ..domain.models import Conversation, ConversationState, Quote, QuoteStatus
 from ..domain.policy import DiscountPolicy
+from ..observability import get_metrics, new_request_id
 from ..services.chat import handle_chat
 
 app = FastAPI(title="TradePilot API", version="0.1.0")
@@ -56,6 +57,7 @@ def chat(payload: dict) -> dict:
         text, CATALOG, POLICY, conversation,
         price_in_per_mtok=settings.llm_price_in_per_mtok,
         price_out_per_mtok=settings.llm_price_out_per_mtok,
+        request_id=new_request_id(),
     )
     if result.quote is not None:
         QUOTES[result.quote.id] = result.quote
@@ -99,6 +101,14 @@ def approve_quote(quote_id: str) -> dict:
     except ValueError as e:
         raise HTTPException(status_code=409, detail=str(e)) from e
     return {"quote": quote, "message": render_quote_text(quote)}
+
+
+@app.get("/v1/metrics", dependencies=[Depends(owner_auth)])
+def metrics() -> dict:
+    """Tenant-wise runtime metrics (blueprint Section 14). Owner auth required."""
+    from ..observability import METRICS_BY_TENANT
+
+    return {tenant: get_metrics(tenant).summary() for tenant in sorted(METRICS_BY_TENANT)}
 
 
 @app.post("/quotes/{quote_id}/reject", dependencies=[Depends(owner_auth)])
