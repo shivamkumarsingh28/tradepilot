@@ -25,7 +25,10 @@ class QuoteStatus(str, Enum):
     PENDING_APPROVAL = "PENDING_APPROVAL"
     APPROVED = "APPROVED"
     SENT = "SENT"
+    ACCEPTED = "ACCEPTED"
     REJECTED = "REJECTED"
+    CANCELLED = "CANCELLED"
+    SUPERSEDED = "SUPERSEDED"
 
 
 class QuoteLine(BaseModel):
@@ -53,6 +56,7 @@ class Quote(BaseModel):
     total: Decimal = Decimal("0.00")
     notes: list[str] = Field(default_factory=list)
     questions: list[str] = Field(default_factory=list)  # clarifying questions for the buyer
+    revision_of: Optional[str] = None  # previous quote id when this is a renegotiated revision
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
@@ -72,3 +76,22 @@ class ExtractedInquiry(BaseModel):
     discount_request_pct: Optional[Decimal] = None
     delivery_note: Optional[str] = None
     accepts: bool = False
+
+
+class ConversationState(str, Enum):
+    NEW = "NEW"
+    AWAITING_CLARIFICATION = "AWAITING_CLARIFICATION"
+    AWAITING_OWNER = "AWAITING_OWNER"
+    QUOTE_SENT = "QUOTE_SENT"
+    ORDER_OPEN = "ORDER_OPEN"
+    CLOSED = "CLOSED"
+    HANDOVER = "HANDOVER"
+
+
+class Conversation(BaseModel):
+    id: str
+    state: ConversationState = ConversationState.NEW
+    quote_id: Optional[str] = None
+    clarify_rounds: int = 0
+    pending_items: list[ExtractedItem] = Field(default_factory=list)
+    handover_reason: Optional[str] = None
