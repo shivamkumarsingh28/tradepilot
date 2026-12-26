@@ -32,6 +32,20 @@ st.set_page_config(page_title="TradePilot", page_icon="📦", layout="wide")
 CONFIGS = load_all_tenant_configs(ROOT / "configs" / "tenants")
 TENANT_BY_ID = {c.tenant_id: c for c in CONFIGS.values()}
 
+
+def _quote_tenant(quote, logged) -> bool:
+    """Sandbox quotes belong to the active login; SKU prefix is the backstop."""
+    if not logged:
+        return False
+    want = DEMO_TRADERS[logged]["tenant_id"]
+    skus = {ln.sku for ln in quote.lines}
+    if not skus:
+        return True  # clarification drafts belong to the active sandbox
+    prefix = {"gulf_build": "GB-", "desert_foods": "DF-",
+              "emirates_tech": "ET-"}[want]
+    return any(s.startswith(prefix) for s in skus)
+
+
 st.warning("Synthetic demo data — no real customer info. Mock LLM, $0 model cost.")
 st.title("TradePilot: quotation agent for Dubai trading SMEs")
 
@@ -144,7 +158,7 @@ with tab_queue:
     items = [(qid, q) for qid, q in box.quotes.items()
              if TENANT_BY_ID.get(tenant_id) and q.currency]
     mine = [qid for qid in box.quotes
-            if qid in box.quotes and _quote_tenant(box.quotes[qid], logged, TENANT_BY_ID)]
+            if _quote_tenant(box.quotes[qid], logged)]
     _ = items
     if not logged:
         st.info("No owner session.")
@@ -221,15 +235,3 @@ with tab_evidence:
     st.json({"note": "WORKS TODAY: run `py evals/run_eval.py`; "
                      "ESTIMATE: cost/quote math in chat service; "
                      "PLANNED: live-LLM subset when a key exists."})
-
-
-def _quote_tenant(quote, logged, tenants_by_id) -> bool:  # noqa: E402  (helper below use)
-    if not logged:
-        return False
-    want = DEMO_TRADERS[logged]["tenant_id"]
-    skus = {ln.sku for ln in quote.lines}
-    if not skus:
-        return True  # clarification drafts belong to the active sandbox
-    prefix = {"gulf_build": "GB-", "desert_foods": "DF-",
-              "emirates_tech": "ET-"}[want]
-    return any(s.startswith(prefix) for s in skus)
