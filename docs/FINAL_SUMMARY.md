@@ -90,7 +90,7 @@ cross-tenant leaks measured: 0.
 | P4 Pack | This summary, demo script, pitch outline | docs/submission, FINAL_SUMMARY |
 
 ## Measured results (only real eval numbers; rest "not measured yet")
-200 golden cases, all tenants, 2026-12-21. v1: action accuracy 0.915,
+200 golden cases, all tenants, 2026-12-26. v1: action accuracy 0.915,
 extraction exact-match 0.881, **wrong-quote rate 0.0** (target <= 0.02),
 missed-quote 0.119 (caution, not error), arithmetic/discount/floor
 violations 0, handover recall 0.955 / precision 1.0, clarification

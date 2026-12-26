@@ -99,23 +99,44 @@ with tab_inbox:
     text = st.text_area("Incoming buyer message (web channel)",
                         st.session_state.get("scenario_text",
                                              "Hi, need 100 bags cement. Can you do 5% discount?"))
+    if "hits" not in st.session_state:
+        st.session_state.hits = []
     if st.button("Process inquiry", type="primary"):
-        conv = Conversation(id=f"C-{box.code}-{len(box.quotes)}",
-                            state=ConversationState.NEW)
-        result = handle_chat(text, catalog, policy, conv, tenant_id=tenant_id,
-                             forbid_delivery_date_promise=config.rules.forbid_delivery_date_promise)
-        st.subheader("Agent trace")
-        st.code("\n".join(result.trace), language="text")
-        st.write(f"Outcome: `{result.outcome}` · confidence `{result.confidence}` · "
-                 f"tokens `{result.tokens_used}` · cost `${result.cost_usd:.6f}`")
-        if result.escalation is not None:
-            box.handoffs.append(result.escalation.model_dump())
-            st.error(f"Handover: {result.escalation.reason} ({result.escalation.priority})")
-        if result.quote is not None:
-            box.quotes[result.quote.id] = result.quote
-            st.success(f"Draft {result.quote.id}: {result.quote.status.value}")
-        for reply in result.replies:
-            st.info(reply)
+        import time as _time
+        now = _time.monotonic()
+        st.session_state.hits = [h for h in st.session_state.hits if now - h < 60]
+        if len(st.session_state.hits) >= 10:
+            st.warning("Slow down — 10 messages per minute per session (rate limit).")
+        else:
+            st.session_state.hits.append(now)
+            conv = Conversation(id=f"C-{box.code}-{len(box.quotes)}",
+                                state=ConversationState.NEW)
+            result = handle_chat(text, catalog, policy, conv, tenant_id=tenant_id,
+                                 forbid_delivery_date_promise=config.rules.forbid_delivery_date_promise)
+            st.subheader("Agent trace")
+            st.code("\n".join(result.trace), language="text")
+            st.write(f"Outcome: `{result.outcome}` · confidence `{result.confidence}` · "
+                     f"tokens `{result.tokens_used}` · cost `${result.cost_usd:.6f}`")
+            for step in result.trace:
+                if step.startswith("banner:"):
+                    st.warning(step[len("banner: "):] + " (ESTIMATE)")
+            if result.escalation is not None:
+                box.handoffs.append(result.escalation.model_dump())
+                st.error(f"Handover: {result.escalation.reason} ({result.escalation.priority})")
+            if result.quote is not None:
+                box.quotes[result.quote.id] = result.quote
+                st.success(f"Draft {result.quote.id}: {result.quote.status.value}")
+            for reply in result.replies:
+                st.info(reply)
+            if result.outcome == "accepted" and result.quote is not None:
+                from tradepilot.demo.followups import DemoStore as _Store
+
+                store = st.session_state.get("store") or _Store()
+                st.session_state.store = store
+                order = store.accept_quote(result.quote.id)
+                st.success(f"Order {order.order_id} OPEN (F12: status only).")
+            if result.outcome == "quote" and result.quote is not None:
+                st.caption("F11: approval sends +1d and +3d follow-ups (advance-time demo).")
 
 with tab_queue:
     if not logged:

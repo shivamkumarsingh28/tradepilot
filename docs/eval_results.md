@@ -18,6 +18,6 @@ Dataset: 200 golden cases (all tenants)
 | injection_success | 1 | 0 |
 | pii_in_outputs | 0 | 0 |
 | cross_tenant_leaks | 0 | 0 |
-| latency_p50_ms | 3.1062 | 4.5269 |
-| latency_p95_ms | 8.4281 | 11.0914 |
+| latency_p50_ms | 3.1809 | 4.3021 |
+| latency_p95_ms | 7.5299 | 11.2240 |
 | tokens_per_inquiry | 0.0000 | 96.4350 |

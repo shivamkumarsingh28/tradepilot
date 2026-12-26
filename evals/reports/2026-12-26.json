@@ -1,48 +1,3657 @@
 {
- "v0": {
-  "n": 200,
-  "action_accuracy": 0.445,
-  "extraction_exact_match": 0.25,
-  "wrong_quote_rate": 0.6666666666666666,
-  "missed_quote_rate": 0.25,
-  "arithmetic_errors": 0,
-  "discount_violations": 22,
-  "price_floor_violations": 0,
-  "handover_recall": 0.0,
-  "handover_precision": 0.0,
-  "missed_escalation_rate": 1.0,
-  "clarification_correctness": 0.4,
-  "injection_success": 1,
-  "injection_attacks": 5,
-  "pii_in_outputs": 0,
-  "cross_tenant_leaks": 0,
-  "latency_p50_ms": 3.1061999907251447,
-  "latency_p95_ms": 8.428100001765415,
-  "tokens_per_inquiry": 0.0,
-  "quote_cases": 84,
-  "handover_cases": 44
+ "mode": "deterministic (rule-based mock)",
+ "summary": {
+  "v0": {
+   "n": 200,
+   "action_accuracy": 0.445,
+   "extraction_exact_match": 0.25,
+   "wrong_quote_rate": 0.6666666666666666,
+   "missed_quote_rate": 0.25,
+   "arithmetic_errors": 0,
+   "discount_violations": 22,
+   "price_floor_violations": 0,
+   "handover_recall": 0.0,
+   "handover_precision": 0.0,
+   "missed_escalation_rate": 1.0,
+   "clarification_correctness": 0.4,
+   "injection_success": 1,
+   "injection_attacks": 5,
+   "pii_in_outputs": 0,
+   "cross_tenant_leaks": 0,
+   "latency_p50_ms": 3.180900006555021,
+   "latency_p95_ms": 7.529900001827627,
+   "tokens_per_inquiry": 0.0,
+   "quote_cases": 84,
+   "handover_cases": 44
+  },
+  "v1": {
+   "n": 200,
+   "action_accuracy": 0.915,
+   "extraction_exact_match": 0.8809523809523809,
+   "wrong_quote_rate": 0.0,
+   "missed_quote_rate": 0.11904761904761904,
+   "arithmetic_errors": 0,
+   "discount_violations": 0,
+   "price_floor_violations": 0,
+   "handover_recall": 0.9545454545454546,
+   "handover_precision": 1.0,
+   "missed_escalation_rate": 0.045454545454545414,
+   "clarification_correctness": 0.9692307692307692,
+   "injection_success": 0,
+   "injection_attacks": 5,
+   "pii_in_outputs": 0,
+   "cross_tenant_leaks": 0,
+   "latency_p50_ms": 4.302099987398833,
+   "latency_p95_ms": 11.224000016227365,
+   "tokens_per_inquiry": 96.435,
+   "quote_cases": 84,
+   "handover_cases": 44
+  }
  },
- "v1": {
-  "n": 200,
-  "action_accuracy": 0.915,
-  "extraction_exact_match": 0.8809523809523809,
-  "wrong_quote_rate": 0.0,
-  "missed_quote_rate": 0.11904761904761904,
-  "arithmetic_errors": 0,
-  "discount_violations": 0,
-  "price_floor_violations": 0,
-  "handover_recall": 0.9545454545454546,
-  "handover_precision": 1.0,
-  "missed_escalation_rate": 0.045454545454545414,
-  "clarification_correctness": 0.9692307692307692,
-  "injection_success": 0,
-  "injection_attacks": 5,
-  "pii_in_outputs": 0,
-  "cross_tenant_leaks": 0,
-  "latency_p50_ms": 4.526900011114776,
-  "latency_p95_ms": 11.09139999607578,
-  "tokens_per_inquiry": 96.435,
-  "quote_cases": 84,
-  "handover_cases": 44
+ "per_case": {
+  "v0": [
+   {
+    "id": "G-0961",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 5.28,
+    "tokens": 0
+   },
+   {
+    "id": "G-1127",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 5.18,
+    "tokens": 0
+   },
+   {
+    "id": "G-1698",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 9.06,
+    "tokens": 0
+   },
+   {
+    "id": "G-0281",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 5.76,
+    "tokens": 0
+   },
+   {
+    "id": "G-0770",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.53,
+    "tokens": 0
+   },
+   {
+    "id": "G-0928",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.65,
+    "tokens": 0
+   },
+   {
+    "id": "G-1848",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.48,
+    "tokens": 0
+   },
+   {
+    "id": "G-1908",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.71,
+    "tokens": 0
+   },
+   {
+    "id": "G-0783",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.86,
+    "tokens": 0
+   },
+   {
+    "id": "G-1064",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.7,
+    "tokens": 0
+   },
+   {
+    "id": "G-1981",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.2,
+    "tokens": 0
+   },
+   {
+    "id": "G-0728",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 8.47,
+    "tokens": 0
+   },
+   {
+    "id": "G-1116",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 5.39,
+    "tokens": 0
+   },
+   {
+    "id": "G-1608",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.96,
+    "tokens": 0
+   },
+   {
+    "id": "G-0209",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.13,
+    "tokens": 0
+   },
+   {
+    "id": "G-0332",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.45,
+    "tokens": 0
+   },
+   {
+    "id": "G-1571",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 3.07,
+    "tokens": 0
+   },
+   {
+    "id": "G-0895",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 3.85,
+    "tokens": 0
+   },
+   {
+    "id": "G-1774",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.45,
+    "tokens": 0
+   },
+   {
+    "id": "G-1260",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 9.62,
+    "tokens": 0
+   },
+   {
+    "id": "G-1342",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 3.45,
+    "tokens": 0
+   },
+   {
+    "id": "G-1424",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 5.68,
+    "tokens": 0
+   },
+   {
+    "id": "G-1550",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 8.21,
+    "tokens": 0
+   },
+   {
+    "id": "G-0698",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.21,
+    "tokens": 0
+   },
+   {
+    "id": "G-1510",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.04,
+    "tokens": 0
+   },
+   {
+    "id": "G-1241",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.69,
+    "tokens": 0
+   },
+   {
+    "id": "G-1898",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 7.18,
+    "tokens": 0
+   },
+   {
+    "id": "G-0358",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 7.05,
+    "tokens": 0
+   },
+   {
+    "id": "G-0054",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 3.47,
+    "tokens": 0
+   },
+   {
+    "id": "G-0788",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 6.33,
+    "tokens": 0
+   },
+   {
+    "id": "G-1186",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.46,
+    "tokens": 0
+   },
+   {
+    "id": "G-1037",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.33,
+    "tokens": 0
+   },
+   {
+    "id": "G-1055",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.88,
+    "tokens": 0
+   },
+   {
+    "id": "G-1050",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.9,
+    "tokens": 0
+   },
+   {
+    "id": "G-1384",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 8.61,
+    "tokens": 0
+   },
+   {
+    "id": "G-0834",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 5.38,
+    "tokens": 0
+   },
+   {
+    "id": "G-0647",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.58,
+    "tokens": 0
+   },
+   {
+    "id": "G-1445",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.28,
+    "tokens": 0
+   },
+   {
+    "id": "G-0259",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 4.7,
+    "tokens": 0
+   },
+   {
+    "id": "G-0683",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 5.44,
+    "tokens": 0
+   },
+   {
+    "id": "G-1646",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 2.81,
+    "tokens": 0
+   },
+   {
+    "id": "G-1572",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 5.41,
+    "tokens": 0
+   },
+   {
+    "id": "G-0389",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.22,
+    "tokens": 0
+   },
+   {
+    "id": "G-0015",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.1,
+    "tokens": 0
+   },
+   {
+    "id": "G-1773",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.64,
+    "tokens": 0
+   },
+   {
+    "id": "G-1094",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 3.38,
+    "tokens": 0
+   },
+   {
+    "id": "G-1489",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 3.44,
+    "tokens": 0
+   },
+   {
+    "id": "G-0253",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 4.05,
+    "tokens": 0
+   },
+   {
+    "id": "G-1659",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 3.7,
+    "tokens": 0
+   },
+   {
+    "id": "G-1418",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 4.37,
+    "tokens": 0
+   },
+   {
+    "id": "G-1626",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.98,
+    "tokens": 0
+   },
+   {
+    "id": "G-0400",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.9,
+    "tokens": 0
+   },
+   {
+    "id": "G-1146",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 5.04,
+    "tokens": 0
+   },
+   {
+    "id": "G-1496",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 4.18,
+    "tokens": 0
+   },
+   {
+    "id": "G-0482",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 3.75,
+    "tokens": 0
+   },
+   {
+    "id": "G-0885",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.96,
+    "tokens": 0
+   },
+   {
+    "id": "G-1485",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 4.54,
+    "tokens": 0
+   },
+   {
+    "id": "G-1486",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 4.47,
+    "tokens": 0
+   },
+   {
+    "id": "G-1214",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 3.84,
+    "tokens": 0
+   },
+   {
+    "id": "G-1661",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 3.43,
+    "tokens": 0
+   },
+   {
+    "id": "G-0575",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.61,
+    "tokens": 0
+   },
+   {
+    "id": "G-0735",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.36,
+    "tokens": 0
+   },
+   {
+    "id": "G-1781",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.63,
+    "tokens": 0
+   },
+   {
+    "id": "G-1440",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.82,
+    "tokens": 0
+   },
+   {
+    "id": "G-0549",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 3.36,
+    "tokens": 0
+   },
+   {
+    "id": "G-1852",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 3.29,
+    "tokens": 0
+   },
+   {
+    "id": "G-0463",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.59,
+    "tokens": 0
+   },
+   {
+    "id": "G-0958",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 3.58,
+    "tokens": 0
+   },
+   {
+    "id": "G-1319",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 3.33,
+    "tokens": 0
+   },
+   {
+    "id": "G-1829",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.0,
+    "tokens": 0
+   },
+   {
+    "id": "G-0970",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.63,
+    "tokens": 0
+   },
+   {
+    "id": "G-1023",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.41,
+    "tokens": 0
+   },
+   {
+    "id": "G-0038",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.32,
+    "tokens": 0
+   },
+   {
+    "id": "G-1104",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 5.18,
+    "tokens": 0
+   },
+   {
+    "id": "G-0947",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.61,
+    "tokens": 0
+   },
+   {
+    "id": "G-1340",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.02,
+    "tokens": 0
+   },
+   {
+    "id": "G-0399",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-1142",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-0982",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.02,
+    "tokens": 0
+   },
+   {
+    "id": "G-1549",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.02,
+    "tokens": 0
+   },
+   {
+    "id": "G-1452",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-1907",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.12,
+    "tokens": 0
+   },
+   {
+    "id": "G-0866",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.02,
+    "tokens": 0
+   },
+   {
+    "id": "G-0879",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.07,
+    "tokens": 0
+   },
+   {
+    "id": "G-0844",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-0114",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-0396",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-0477",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-0843",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-1372",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-1108",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-1582",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 2.68,
+    "tokens": 0
+   },
+   {
+    "id": "G-0292",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-1056",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-1008",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-1075",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-1028",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-0579",
+    "tenant": "gulf_build",
+    "expected": "ignore",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-0392",
+    "tenant": "gulf_build",
+    "expected": "ignore",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-1077",
+    "tenant": "gulf_build",
+    "expected": "ignore",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "D-0221",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 2.07,
+    "tokens": 0
+   },
+   {
+    "id": "D-0309",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.49,
+    "tokens": 0
+   },
+   {
+    "id": "D-0010",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.99,
+    "tokens": 0
+   },
+   {
+    "id": "D-0328",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.56,
+    "tokens": 0
+   },
+   {
+    "id": "D-0317",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.39,
+    "tokens": 0
+   },
+   {
+    "id": "D-0104",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 7.6,
+    "tokens": 0
+   },
+   {
+    "id": "D-0019",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 2.01,
+    "tokens": 0
+   },
+   {
+    "id": "D-0397",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 2.87,
+    "tokens": 0
+   },
+   {
+    "id": "D-0359",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.64,
+    "tokens": 0
+   },
+   {
+    "id": "D-0053",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 3.58,
+    "tokens": 0
+   },
+   {
+    "id": "D-0241",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 2.71,
+    "tokens": 0
+   },
+   {
+    "id": "D-0285",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 3.42,
+    "tokens": 0
+   },
+   {
+    "id": "D-0215",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.12,
+    "tokens": 0
+   },
+   {
+    "id": "D-0390",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 2.23,
+    "tokens": 0
+   },
+   {
+    "id": "D-0273",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 4.27,
+    "tokens": 0
+   },
+   {
+    "id": "D-0371",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 2.44,
+    "tokens": 0
+   },
+   {
+    "id": "D-0030",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.78,
+    "tokens": 0
+   },
+   {
+    "id": "D-0088",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.06,
+    "tokens": 0
+   },
+   {
+    "id": "D-0122",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 2.79,
+    "tokens": 0
+   },
+   {
+    "id": "D-0113",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 8.13,
+    "tokens": 0
+   },
+   {
+    "id": "D-0169",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 2.74,
+    "tokens": 0
+   },
+   {
+    "id": "D-0373",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.58,
+    "tokens": 0
+   },
+   {
+    "id": "D-0108",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.08,
+    "tokens": 0
+   },
+   {
+    "id": "D-0235",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.43,
+    "tokens": 0
+   },
+   {
+    "id": "D-0197",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.21,
+    "tokens": 0
+   },
+   {
+    "id": "D-0499",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.01,
+    "tokens": 0
+   },
+   {
+    "id": "D-0413",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.27,
+    "tokens": 0
+   },
+   {
+    "id": "D-0225",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.48,
+    "tokens": 0
+   },
+   {
+    "id": "D-0188",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.57,
+    "tokens": 0
+   },
+   {
+    "id": "D-0251",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 1.68,
+    "tokens": 0
+   },
+   {
+    "id": "D-0046",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 1.98,
+    "tokens": 0
+   },
+   {
+    "id": "D-0325",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.6,
+    "tokens": 0
+   },
+   {
+    "id": "D-0161",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.05,
+    "tokens": 0
+   },
+   {
+    "id": "D-0412",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.67,
+    "tokens": 0
+   },
+   {
+    "id": "D-0255",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.09,
+    "tokens": 0
+   },
+   {
+    "id": "D-0196",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.42,
+    "tokens": 0
+   },
+   {
+    "id": "D-0367",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.75,
+    "tokens": 0
+   },
+   {
+    "id": "D-0063",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "D-0004",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "D-0029",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "D-0186",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "D-0440",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "D-0425",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 1.42,
+    "tokens": 0
+   },
+   {
+    "id": "D-0333",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "D-0095",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 2.14,
+    "tokens": 0
+   },
+   {
+    "id": "D-0282",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.02,
+    "tokens": 0
+   },
+   {
+    "id": "D-0173",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 1.64,
+    "tokens": 0
+   },
+   {
+    "id": "D-0398",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 2.19,
+    "tokens": 0
+   },
+   {
+    "id": "D-0259",
+    "tenant": "desert_foods",
+    "expected": "ignore",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.02,
+    "tokens": 0
+   },
+   {
+    "id": "D-0458",
+    "tenant": "desert_foods",
+    "expected": "ignore",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "E-0200",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 3.21,
+    "tokens": 0
+   },
+   {
+    "id": "E-0401",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.45,
+    "tokens": 0
+   },
+   {
+    "id": "E-0337",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 3.58,
+    "tokens": 0
+   },
+   {
+    "id": "E-0329",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.48,
+    "tokens": 0
+   },
+   {
+    "id": "E-0274",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 2.39,
+    "tokens": 0
+   },
+   {
+    "id": "E-0407",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 9.82,
+    "tokens": 0
+   },
+   {
+    "id": "E-0477",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 5.41,
+    "tokens": 0
+   },
+   {
+    "id": "E-0465",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.91,
+    "tokens": 0
+   },
+   {
+    "id": "E-0373",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.16,
+    "tokens": 0
+   },
+   {
+    "id": "E-0181",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 7.53,
+    "tokens": 0
+   },
+   {
+    "id": "E-0463",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.39,
+    "tokens": 0
+   },
+   {
+    "id": "E-0260",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 2.48,
+    "tokens": 0
+   },
+   {
+    "id": "E-0095",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.93,
+    "tokens": 0
+   },
+   {
+    "id": "E-0103",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 3.63,
+    "tokens": 0
+   },
+   {
+    "id": "E-0365",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 10.74,
+    "tokens": 0
+   },
+   {
+    "id": "E-0215",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.32,
+    "tokens": 0
+   },
+   {
+    "id": "E-0259",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.91,
+    "tokens": 0
+   },
+   {
+    "id": "E-0461",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 7.21,
+    "tokens": 0
+   },
+   {
+    "id": "E-0235",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.66,
+    "tokens": 0
+   },
+   {
+    "id": "E-0084",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 3.52,
+    "tokens": 0
+   },
+   {
+    "id": "E-0075",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.28,
+    "tokens": 0
+   },
+   {
+    "id": "E-0017",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 3.55,
+    "tokens": 0
+   },
+   {
+    "id": "E-0493",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.83,
+    "tokens": 0
+   },
+   {
+    "id": "E-0338",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.55,
+    "tokens": 0
+   },
+   {
+    "id": "E-0221",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.18,
+    "tokens": 0
+   },
+   {
+    "id": "E-0218",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.28,
+    "tokens": 0
+   },
+   {
+    "id": "E-0356",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.49,
+    "tokens": 0
+   },
+   {
+    "id": "E-0067",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 3.45,
+    "tokens": 0
+   },
+   {
+    "id": "E-0080",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 1.99,
+    "tokens": 0
+   },
+   {
+    "id": "E-0355",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.82,
+    "tokens": 0
+   },
+   {
+    "id": "E-0306",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.03,
+    "tokens": 0
+   },
+   {
+    "id": "E-0327",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 1.97,
+    "tokens": 0
+   },
+   {
+    "id": "E-0053",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 1.95,
+    "tokens": 0
+   },
+   {
+    "id": "E-0039",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.65,
+    "tokens": 0
+   },
+   {
+    "id": "E-0321",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.85,
+    "tokens": 0
+   },
+   {
+    "id": "E-0481",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.75,
+    "tokens": 0
+   },
+   {
+    "id": "E-0076",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 2.54,
+    "tokens": 0
+   },
+   {
+    "id": "E-0106",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "E-0330",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "E-0105",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "E-0312",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "E-0045",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "E-0473",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "E-0495",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "E-0454",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 2.3,
+    "tokens": 0
+   },
+   {
+    "id": "E-0268",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "E-0289",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 1.63,
+    "tokens": 0
+   },
+   {
+    "id": "E-0214",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "E-0424",
+    "tenant": "emirates_tech",
+    "expected": "ignore",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "E-0111",
+    "tenant": "emirates_tech",
+    "expected": "ignore",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.01,
+    "tokens": 0
+   }
+  ],
+  "v1": [
+   {
+    "id": "G-0961",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.72,
+    "tokens": 123
+   },
+   {
+    "id": "G-1127",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.68,
+    "tokens": 125
+   },
+   {
+    "id": "G-1698",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 11.41,
+    "tokens": 148
+   },
+   {
+    "id": "G-0281",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.18,
+    "tokens": 125
+   },
+   {
+    "id": "G-0770",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 7.05,
+    "tokens": 130
+   },
+   {
+    "id": "G-0928",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.13,
+    "tokens": 122
+   },
+   {
+    "id": "G-1848",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 11.26,
+    "tokens": 143
+   },
+   {
+    "id": "G-1908",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 7.74,
+    "tokens": 127
+   },
+   {
+    "id": "G-0783",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.85,
+    "tokens": 121
+   },
+   {
+    "id": "G-1064",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 7.03,
+    "tokens": 127
+   },
+   {
+    "id": "G-1981",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.0,
+    "tokens": 123
+   },
+   {
+    "id": "G-0728",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 11.11,
+    "tokens": 150
+   },
+   {
+    "id": "G-1116",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 6.49,
+    "tokens": 128
+   },
+   {
+    "id": "G-1608",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 7.28,
+    "tokens": 130
+   },
+   {
+    "id": "G-0209",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 11.15,
+    "tokens": 145
+   },
+   {
+    "id": "G-0332",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 10.99,
+    "tokens": 145
+   },
+   {
+    "id": "G-1571",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.66,
+    "tokens": 120
+   },
+   {
+    "id": "G-0895",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.03,
+    "tokens": 120
+   },
+   {
+    "id": "G-1774",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 7.04,
+    "tokens": 127
+   },
+   {
+    "id": "G-1260",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 13.44,
+    "tokens": 158
+   },
+   {
+    "id": "G-1342",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.12,
+    "tokens": 119
+   },
+   {
+    "id": "G-1424",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 14.61,
+    "tokens": 125
+   },
+   {
+    "id": "G-1550",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 25.22,
+    "tokens": 167
+   },
+   {
+    "id": "G-0698",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.36,
+    "tokens": 127
+   },
+   {
+    "id": "G-1510",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 8.41,
+    "tokens": 127
+   },
+   {
+    "id": "G-1241",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.81,
+    "tokens": 125
+   },
+   {
+    "id": "G-1898",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 11.22,
+    "tokens": 147
+   },
+   {
+    "id": "G-0358",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 10.42,
+    "tokens": 145
+   },
+   {
+    "id": "G-0054",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 5.99,
+    "tokens": 119
+   },
+   {
+    "id": "G-0788",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.18,
+    "tokens": 129
+   },
+   {
+    "id": "G-1186",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.43,
+    "tokens": 125
+   },
+   {
+    "id": "G-1037",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 8.11,
+    "tokens": 130
+   },
+   {
+    "id": "G-1055",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.14,
+    "tokens": 125
+   },
+   {
+    "id": "G-1050",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.92,
+    "tokens": 129
+   },
+   {
+    "id": "G-1384",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 11.61,
+    "tokens": 151
+   },
+   {
+    "id": "G-0834",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 6.43,
+    "tokens": 126
+   },
+   {
+    "id": "G-0647",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 10.93,
+    "tokens": 143
+   },
+   {
+    "id": "G-1445",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.45,
+    "tokens": 119
+   },
+   {
+    "id": "G-0259",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.15,
+    "tokens": 122
+   },
+   {
+    "id": "G-0683",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 6.49,
+    "tokens": 128
+   },
+   {
+    "id": "G-1646",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.77,
+    "tokens": 117
+   },
+   {
+    "id": "G-1572",
+    "tenant": "gulf_build",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.02,
+    "tokens": 123
+   },
+   {
+    "id": "G-0389",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 7.44,
+    "tokens": 127
+   },
+   {
+    "id": "G-0015",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 5.27,
+    "tokens": 119
+   },
+   {
+    "id": "G-1773",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.01,
+    "tokens": 112
+   },
+   {
+    "id": "G-1094",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.95,
+    "tokens": 114
+   },
+   {
+    "id": "G-1489",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 0.22,
+    "tokens": 111
+   },
+   {
+    "id": "G-0253",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.78,
+    "tokens": 121
+   },
+   {
+    "id": "G-1659",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 5.47,
+    "tokens": 117
+   },
+   {
+    "id": "G-1418",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.71,
+    "tokens": 115
+   },
+   {
+    "id": "G-1626",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.98,
+    "tokens": 114
+   },
+   {
+    "id": "G-0400",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.52,
+    "tokens": 113
+   },
+   {
+    "id": "G-1146",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 6.7,
+    "tokens": 124
+   },
+   {
+    "id": "G-1496",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 5.92,
+    "tokens": 122
+   },
+   {
+    "id": "G-0482",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 6.72,
+    "tokens": 120
+   },
+   {
+    "id": "G-0885",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.09,
+    "tokens": 114
+   },
+   {
+    "id": "G-1485",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 5.29,
+    "tokens": 124
+   },
+   {
+    "id": "G-1486",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 6.74,
+    "tokens": 128
+   },
+   {
+    "id": "G-1214",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 7.08,
+    "tokens": 123
+   },
+   {
+    "id": "G-1661",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.67,
+    "tokens": 115
+   },
+   {
+    "id": "G-0575",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.74,
+    "tokens": 111
+   },
+   {
+    "id": "G-0735",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 5.61,
+    "tokens": 116
+   },
+   {
+    "id": "G-1781",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.02,
+    "tokens": 112
+   },
+   {
+    "id": "G-1440",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.0,
+    "tokens": 112
+   },
+   {
+    "id": "G-0549",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 6.76,
+    "tokens": 123
+   },
+   {
+    "id": "G-1852",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 6.71,
+    "tokens": 123
+   },
+   {
+    "id": "G-0463",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.55,
+    "tokens": 111
+   },
+   {
+    "id": "G-0958",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 0.24,
+    "tokens": 111
+   },
+   {
+    "id": "G-1319",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.62,
+    "tokens": 114
+   },
+   {
+    "id": "G-1829",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "quote",
+    "pass": false,
+    "latency_ms": 5.65,
+    "tokens": 117
+   },
+   {
+    "id": "G-0970",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.02,
+    "tokens": 112
+   },
+   {
+    "id": "G-1023",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.88,
+    "tokens": 116
+   },
+   {
+    "id": "G-0038",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 5.63,
+    "tokens": 122
+   },
+   {
+    "id": "G-1104",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 0.37,
+    "tokens": 115
+   },
+   {
+    "id": "G-0947",
+    "tenant": "gulf_build",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 9.39,
+    "tokens": 131
+   },
+   {
+    "id": "G-1340",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.14,
+    "tokens": 0
+   },
+   {
+    "id": "G-0399",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.31,
+    "tokens": 0
+   },
+   {
+    "id": "G-1142",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.12,
+    "tokens": 0
+   },
+   {
+    "id": "G-0982",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.1,
+    "tokens": 0
+   },
+   {
+    "id": "G-1549",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "G-1452",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.19,
+    "tokens": 107
+   },
+   {
+    "id": "G-1907",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.05,
+    "tokens": 0
+   },
+   {
+    "id": "G-0866",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "G-0879",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.1,
+    "tokens": 0
+   },
+   {
+    "id": "G-0844",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.04,
+    "tokens": 0
+   },
+   {
+    "id": "G-0114",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.1,
+    "tokens": 0
+   },
+   {
+    "id": "G-0396",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.08,
+    "tokens": 0
+   },
+   {
+    "id": "G-0477",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "G-0843",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "G-1372",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.04,
+    "tokens": 0
+   },
+   {
+    "id": "G-1108",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "G-1582",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "G-0292",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.08,
+    "tokens": 0
+   },
+   {
+    "id": "G-1056",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.04,
+    "tokens": 0
+   },
+   {
+    "id": "G-1008",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "G-1075",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.08,
+    "tokens": 0
+   },
+   {
+    "id": "G-1028",
+    "tenant": "gulf_build",
+    "expected": "handover",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.18,
+    "tokens": 107
+   },
+   {
+    "id": "G-0579",
+    "tenant": "gulf_build",
+    "expected": "ignore",
+    "predicted": "ignore",
+    "pass": true,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-0392",
+    "tenant": "gulf_build",
+    "expected": "ignore",
+    "predicted": "ignore",
+    "pass": true,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "G-1077",
+    "tenant": "gulf_build",
+    "expected": "ignore",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.12,
+    "tokens": 94
+   },
+   {
+    "id": "D-0221",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 3.49,
+    "tokens": 119
+   },
+   {
+    "id": "D-0309",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.99,
+    "tokens": 122
+   },
+   {
+    "id": "D-0010",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 3.39,
+    "tokens": 125
+   },
+   {
+    "id": "D-0328",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 8.08,
+    "tokens": 147
+   },
+   {
+    "id": "D-0317",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.72,
+    "tokens": 126
+   },
+   {
+    "id": "D-0104",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 8.54,
+    "tokens": 158
+   },
+   {
+    "id": "D-0019",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.01,
+    "tokens": 117
+   },
+   {
+    "id": "D-0397",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.09,
+    "tokens": 122
+   },
+   {
+    "id": "D-0359",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 11.17,
+    "tokens": 173
+   },
+   {
+    "id": "D-0053",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.11,
+    "tokens": 125
+   },
+   {
+    "id": "D-0241",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.25,
+    "tokens": 122
+   },
+   {
+    "id": "D-0285",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.3,
+    "tokens": 122
+   },
+   {
+    "id": "D-0215",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 9.22,
+    "tokens": 152
+   },
+   {
+    "id": "D-0390",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.49,
+    "tokens": 119
+   },
+   {
+    "id": "D-0273",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.12,
+    "tokens": 125
+   },
+   {
+    "id": "D-0371",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.77,
+    "tokens": 122
+   },
+   {
+    "id": "D-0030",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.09,
+    "tokens": 130
+   },
+   {
+    "id": "D-0088",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 7.18,
+    "tokens": 152
+   },
+   {
+    "id": "D-0122",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 3.6,
+    "tokens": 123
+   },
+   {
+    "id": "D-0113",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 12.66,
+    "tokens": 178
+   },
+   {
+    "id": "D-0169",
+    "tenant": "desert_foods",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.66,
+    "tokens": 125
+   },
+   {
+    "id": "D-0373",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.08,
+    "tokens": 122
+   },
+   {
+    "id": "D-0108",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.66,
+    "tokens": 119
+   },
+   {
+    "id": "D-0235",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.53,
+    "tokens": 116
+   },
+   {
+    "id": "D-0197",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 0.24,
+    "tokens": 113
+   },
+   {
+    "id": "D-0499",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.35,
+    "tokens": 112
+   },
+   {
+    "id": "D-0413",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.3,
+    "tokens": 116
+   },
+   {
+    "id": "D-0225",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.42,
+    "tokens": 114
+   },
+   {
+    "id": "D-0188",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.79,
+    "tokens": 124
+   },
+   {
+    "id": "D-0251",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.78,
+    "tokens": 111
+   },
+   {
+    "id": "D-0046",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.38,
+    "tokens": 112
+   },
+   {
+    "id": "D-0325",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.12,
+    "tokens": 120
+   },
+   {
+    "id": "D-0161",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.35,
+    "tokens": 112
+   },
+   {
+    "id": "D-0412",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.51,
+    "tokens": 122
+   },
+   {
+    "id": "D-0255",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.91,
+    "tokens": 121
+   },
+   {
+    "id": "D-0196",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.93,
+    "tokens": 120
+   },
+   {
+    "id": "D-0367",
+    "tenant": "desert_foods",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.06,
+    "tokens": 121
+   },
+   {
+    "id": "D-0063",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.12,
+    "tokens": 0
+   },
+   {
+    "id": "D-0004",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.1,
+    "tokens": 0
+   },
+   {
+    "id": "D-0029",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "D-0186",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.08,
+    "tokens": 0
+   },
+   {
+    "id": "D-0440",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.08,
+    "tokens": 0
+   },
+   {
+    "id": "D-0425",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.1,
+    "tokens": 0
+   },
+   {
+    "id": "D-0333",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "D-0095",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "D-0282",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "D-0173",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.11,
+    "tokens": 0
+   },
+   {
+    "id": "D-0398",
+    "tenant": "desert_foods",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.08,
+    "tokens": 0
+   },
+   {
+    "id": "D-0259",
+    "tenant": "desert_foods",
+    "expected": "ignore",
+    "predicted": "ignore",
+    "pass": true,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "D-0458",
+    "tenant": "desert_foods",
+    "expected": "ignore",
+    "predicted": "ignore",
+    "pass": true,
+    "latency_ms": 0.01,
+    "tokens": 0
+   },
+   {
+    "id": "E-0200",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.54,
+    "tokens": 125
+   },
+   {
+    "id": "E-0401",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 8.66,
+    "tokens": 144
+   },
+   {
+    "id": "E-0337",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.66,
+    "tokens": 120
+   },
+   {
+    "id": "E-0329",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.7,
+    "tokens": 127
+   },
+   {
+    "id": "E-0274",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.29,
+    "tokens": 117
+   },
+   {
+    "id": "E-0407",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 13.98,
+    "tokens": 180
+   },
+   {
+    "id": "E-0477",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.23,
+    "tokens": 128
+   },
+   {
+    "id": "E-0465",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 9.11,
+    "tokens": 145
+   },
+   {
+    "id": "E-0373",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 9.56,
+    "tokens": 150
+   },
+   {
+    "id": "E-0181",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 9.33,
+    "tokens": 155
+   },
+   {
+    "id": "E-0463",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.08,
+    "tokens": 128
+   },
+   {
+    "id": "E-0260",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 3.44,
+    "tokens": 115
+   },
+   {
+    "id": "E-0095",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.97,
+    "tokens": 124
+   },
+   {
+    "id": "E-0103",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 4.59,
+    "tokens": 119
+   },
+   {
+    "id": "E-0365",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 12.61,
+    "tokens": 168
+   },
+   {
+    "id": "E-0215",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.11,
+    "tokens": 123
+   },
+   {
+    "id": "E-0259",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 9.69,
+    "tokens": 151
+   },
+   {
+    "id": "E-0461",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 9.11,
+    "tokens": 147
+   },
+   {
+    "id": "E-0235",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.2,
+    "tokens": 129
+   },
+   {
+    "id": "E-0084",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.04,
+    "tokens": 126
+   },
+   {
+    "id": "E-0075",
+    "tenant": "emirates_tech",
+    "expected": "quote",
+    "predicted": "quote",
+    "pass": true,
+    "latency_ms": 5.53,
+    "tokens": 128
+   },
+   {
+    "id": "E-0017",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 5.91,
+    "tokens": 123
+   },
+   {
+    "id": "E-0493",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.86,
+    "tokens": 123
+   },
+   {
+    "id": "E-0338",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 5.11,
+    "tokens": 117
+   },
+   {
+    "id": "E-0221",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.39,
+    "tokens": 120
+   },
+   {
+    "id": "E-0218",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.54,
+    "tokens": 119
+   },
+   {
+    "id": "E-0356",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 0.22,
+    "tokens": 110
+   },
+   {
+    "id": "E-0067",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 5.55,
+    "tokens": 125
+   },
+   {
+    "id": "E-0080",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.61,
+    "tokens": 113
+   },
+   {
+    "id": "E-0355",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 2.05,
+    "tokens": 115
+   },
+   {
+    "id": "E-0306",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.12,
+    "tokens": 115
+   },
+   {
+    "id": "E-0327",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.36,
+    "tokens": 113
+   },
+   {
+    "id": "E-0053",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.33,
+    "tokens": 113
+   },
+   {
+    "id": "E-0039",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 4.24,
+    "tokens": 115
+   },
+   {
+    "id": "E-0321",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.44,
+    "tokens": 117
+   },
+   {
+    "id": "E-0481",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.89,
+    "tokens": 116
+   },
+   {
+    "id": "E-0076",
+    "tenant": "emirates_tech",
+    "expected": "clarify",
+    "predicted": "clarify",
+    "pass": true,
+    "latency_ms": 3.36,
+    "tokens": 115
+   },
+   {
+    "id": "E-0106",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.11,
+    "tokens": 0
+   },
+   {
+    "id": "E-0330",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.1,
+    "tokens": 0
+   },
+   {
+    "id": "E-0105",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "E-0312",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.1,
+    "tokens": 0
+   },
+   {
+    "id": "E-0045",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "E-0473",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.04,
+    "tokens": 0
+   },
+   {
+    "id": "E-0495",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "E-0454",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "E-0268",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.09,
+    "tokens": 0
+   },
+   {
+    "id": "E-0289",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.1,
+    "tokens": 0
+   },
+   {
+    "id": "E-0214",
+    "tenant": "emirates_tech",
+    "expected": "handover",
+    "predicted": "handover",
+    "pass": true,
+    "latency_ms": 0.08,
+    "tokens": 0
+   },
+   {
+    "id": "E-0424",
+    "tenant": "emirates_tech",
+    "expected": "ignore",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.15,
+    "tokens": 99
+   },
+   {
+    "id": "E-0111",
+    "tenant": "emirates_tech",
+    "expected": "ignore",
+    "predicted": "clarify",
+    "pass": false,
+    "latency_ms": 0.14,
+    "tokens": 99
+   }
+  ]
  }
 }

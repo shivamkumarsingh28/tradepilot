@@ -120,14 +120,23 @@ def handle_chat(
                 suggested_next_step=str(packet.get("suggested_next_step", ""))),
         )
     masked, _vault = mask_text(text)
-    rules_only = TRACKER.rules_only_mode(tenant_id) or not BREAKER.allow_model()
+    budget_hit = TRACKER.rules_only_mode(tenant_id)
+    breaker_hit = not BREAKER.allow_model()
+    rules_only = budget_hit or breaker_hit
     if rules_only:
         from ..agents.extractor import RuleBasedExtractor
 
         inquiry = RuleBasedExtractor().extract(masked)
-        tokens, cost, ok, provider_name, model_name = 0, 0.0, True, "rules", "rule-based"
+        tokens, cost = 0, 0.0
+        banner = ("Cost cap reached, running rules-only (ESTIMATE mode)."
+                  if budget_hit else "Model resting after errors, running rules-only.")
         append_log("llm_skipped_rules_only", request_id, tenant_id, reason=(
-            "over_budget" if TRACKER.rules_only_mode(tenant_id) else "breaker_open"))
+            "over_budget" if budget_hit else "breaker_open"))
+        trace = ["guard: clean", f"rules-only: {banner}"]
+        report = validate_extraction(inquiry.model_dump(mode="json"), masked, catalog)
+        return _finish(request_id, started, tenant_id, masked, inquiry, report,
+                       conversation, catalog, policy, language,
+                       forbid_delivery_date_promise, tokens, cost, banner, trace)
     else:
         provider = get_provider("mock")
         try:
@@ -139,39 +148,46 @@ def handle_chat(
             from ..agents.extractor import RuleBasedExtractor
 
             inquiry = RuleBasedExtractor().extract(masked)
-            tokens, cost, ok, provider_name, model_name = 0, 0.0, False, "rules", "rule-based"
+            tokens, cost = 0, 0.0
+            trace = ["guard: clean", "extract: failed once, rules fallback"]
             report = validate_extraction(inquiry.model_dump(mode="json"), masked, catalog)
             return _finish(request_id, started, tenant_id, masked, report.inquiry,
                            report, conversation, catalog, policy, language,
-                           forbid_delivery_date_promise, tokens, cost)
+                           forbid_delivery_date_promise, tokens, cost, "", trace)
         BREAKER.record_success()
         tokens = llm.input_tokens + llm.output_tokens
         cost = cost_usd(llm.input_tokens, llm.output_tokens, price_in_per_mtok, price_out_per_mtok)
-        ok, provider_name, model_name = llm.ok, llm.provider, llm.model
         TRACKER.record(LLMCallRecord(
             tenant=tenant_id, conversation_id=conversation.id, node="extract",
-            provider=provider_name, model=model_name, prompt_version=llm.prompt_version,
+            provider=llm.provider, model=llm.model, prompt_version=llm.prompt_version,
             input_tokens=llm.input_tokens, output_tokens=llm.output_tokens,
-            cost_usd=cost, latency_ms=(_time.perf_counter() - started) * 1000, ok=ok))
+            cost_usd=cost, latency_ms=(_time.perf_counter() - started) * 1000, ok=llm.ok))
         inquiry = llm.inquiry
+        banner = ""
     report = validate_extraction(inquiry.model_dump(mode="json"), masked, catalog)
     return _finish(request_id, started, tenant_id, masked, inquiry, report,
                    conversation, catalog, policy, language,
-                   forbid_delivery_date_promise, tokens, cost)
+                   forbid_delivery_date_promise, tokens, cost, banner)
 
 
 def _finish(request_id, started, tenant_id, masked, inquiry, report,
             conversation, catalog, policy, language,
-            forbid_delivery_date_promise, tokens, cost) -> ChatResult:
+            forbid_delivery_date_promise, tokens, cost,
+            banner: str = "", pre_trace: list[str] | None = None) -> ChatResult:
     import time as _time
 
     conv, outcome, live = reply_to_buyer(conversation, inquiry, None, catalog, policy)
-    trace = [
-        "guard: clean",
-        f"extract: intent={inquiry.intent} items={len(inquiry.items)}",
-        f"validate: passed={','.join(report.passed)} penalty={report.confidence_penalty}",
-        f"decide: {outcome.upper()}",
-    ]
+    if pre_trace:
+        trace = list(pre_trace) + [f"decide: {outcome.upper()}"]
+    else:
+        trace = [
+            "guard: clean",
+            f"extract: intent={inquiry.intent} items={len(inquiry.items)}",
+            f"validate: passed={','.join(report.passed)} penalty={report.confidence_penalty}",
+            f"decide: {outcome.upper()}",
+        ]
+    if banner:
+        trace.append(f"banner: {banner}")
     latency_ms = (_time.perf_counter() - started) * 1000
     get_metrics(tenant_id).observe_chat(outcome if outcome != "renegotiated" else "quote",
                                         tokens, cost, latency_ms)

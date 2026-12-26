@@ -1,7 +1,9 @@
 """Eval runner: score v0 (shaky) and v1 (guarded) against golden.jsonl.
 
-Usage: py evals/run_eval.py [--tenant gulf_build] [--compare v0 v1]
-Writes evals/reports/<date>.json and docs/eval_results.md.
+Usage: py evals/run_eval.py [--tenant gulf_build] [--compare v0 v1] [--live-llm]
+Writes evals/reports/<date>.json (summary + per-case pass/fail log) and
+docs/eval_results.md. Deterministic mode (rule-based mock) is the CI gate;
+--live-llm runs a separately-reported subset only when an LLM key exists.
 v1 Outcome mapping: quote -> quote; clarify -> clarify; ignore -> ignore;
 handover packet or stale screen -> handover. v0 maps PENDING_APPROVAL with
 lines -> quote, else clarify (it never hands over: that is the point).
@@ -117,6 +119,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="TradePilot eval runner (v0 vs v1).")
     parser.add_argument("--tenant", default=None)
     parser.add_argument("--compare", nargs="+", default=["v0", "v1"])
+    parser.add_argument("--live-llm", action="store_true",
+                        help="Reserved: report a live-LLM subset separately (needs key).")
     args = parser.parse_args()
 
     tenant_configs = load_all_tenant_configs(ROOT / "configs" / "tenants")
@@ -130,14 +134,29 @@ def main() -> int:
 
     runners = {"v0": run_v0, "v1": run_v1}
     table: dict[str, dict] = {}
+    per_case: dict[str, list[dict]] = {}
     for name in args.compare:
         with contextlib.redirect_stdout(_io.StringIO()):  # silence per-case JSON logs
-            table[name] = summarize(runners[name](rows, catalogs, policies))
+            cases = runners[name](rows, catalogs, policies)
+            table[name] = summarize(cases)
+            per_case[name] = [
+                {"id": c.record_id, "tenant": c.tenant,
+                 "expected": c.expected_action, "predicted": c.predicted_action,
+                 "pass": c.predicted_action == c.expected_action,
+                 "latency_ms": round(c.latency_ms, 2), "tokens": c.tokens}
+                for c in cases
+            ]
 
+    live_note = "deterministic (rule-based mock)"
+    if args.live_llm:
+        live_note = ("live-LLM subset NOT RUN (no key configured) — "
+                     "reported separately when LLM_API_KEY exists")
     reports_dir = ROOT / "evals" / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
     report_path = reports_dir / f"{date.today().isoformat()}.json"
-    report_path.write_text(json.dumps(table, indent=1, default=str), encoding="utf-8")
+    report_path.write_text(json.dumps(
+        {"mode": live_note, "summary": table, "per_case": per_case},
+        indent=1, default=str), encoding="utf-8")
 
     lines = ["# Eval results (measured, not targets)", "",
              f"Dataset: {len(rows)} golden cases" +
