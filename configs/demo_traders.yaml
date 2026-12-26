@@ -1,0 +1,9 @@
+demo_traders:
+  trader-a:
+    label: Trader A — Gulf Build (building materials, CSV, 8% cap)
+    tenant_id: gulf_build
+    password_env: DEMO_A_PASSWORD
+  trader-b:
+    label: Trader B — Desert Foods (packaging, JSON, 5% cap)
+    tenant_id: desert_foods
+    password_env: DEMO_B_PASSWORD

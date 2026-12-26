@@ -14,7 +14,7 @@ services:
     plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: streamlit run ui/streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
-    healthCheckPath: /
+    healthCheckPath: /_stcore/health
     envVars:
       - key: APP_ENV
         value: prod

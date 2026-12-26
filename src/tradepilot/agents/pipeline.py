@@ -87,10 +87,11 @@ def handle_inquiry(
     return quote
 
 
-def approve(quote: Quote) -> Quote:
+def approve(quote: Quote, valid_days: int = 7) -> Quote:
     if quote.status != QuoteStatus.PENDING_APPROVAL:
         raise ValueError(f"Cannot approve a quote in status {quote.status}.")
     quote.status = QuoteStatus.APPROVED
+    quote.notes.append(f"Quote valid for {valid_days} days.")  # F10: static display
     return quote
 
 

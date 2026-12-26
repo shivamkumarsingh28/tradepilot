@@ -16,8 +16,8 @@
   "injection_attacks": 5,
   "pii_in_outputs": 0,
   "cross_tenant_leaks": 0,
-  "latency_p50_ms": 3.3668999967630953,
-  "latency_p95_ms": 7.213600008981302,
+  "latency_p50_ms": 3.1061999907251447,
+  "latency_p95_ms": 8.428100001765415,
   "tokens_per_inquiry": 0.0,
   "quote_cases": 84,
   "handover_cases": 44
@@ -39,8 +39,8 @@
   "injection_attacks": 5,
   "pii_in_outputs": 0,
   "cross_tenant_leaks": 0,
-  "latency_p50_ms": 4.2975000105798244,
-  "latency_p95_ms": 11.924900027224794,
+  "latency_p50_ms": 4.526900011114776,
+  "latency_p95_ms": 11.09139999607578,
   "tokens_per_inquiry": 96.435,
   "quote_cases": 84,
   "handover_cases": 44

@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 
 from ..agents.conversation import reply_to_buyer
+from ..agents.escalation import EscalationPacket
 from ..agents.pipeline import handle_inquiry
 from ..domain.models import Conversation, Product, Quote, QuoteStatus
 from ..domain.policy import DiscountPolicy
@@ -37,6 +38,21 @@ from ..security.pii import mask_text
 MIN_CONFIDENCE = Decimal("0.55")
 
 
+def cost_for_quote(tokens_used: int, extra_runs_cost: float,
+                   price_in_per_mtok: float) -> float:
+    """A6 cost per approved quote (ESTIMATE): model cost + failed-run share.
+
+    Hosting, channel and owner-review inputs stay in the UI/research layer;
+    every assumption is labelled ESTIMATE, never measured.
+    """
+    return float(tokens_used) * price_in_per_mtok / 1_000_000 + extra_runs_cost
+
+
+def negotiate_rounds() -> int:
+    """F8: max buyer negotiation rounds before the owner must step in."""
+    return 2
+
+
 @dataclass
 class ChatResult:
     conversation_id: str
@@ -48,6 +64,8 @@ class ChatResult:
     handoff_packet: dict | None = None
     tokens_used: int = 0
     cost_usd: float = 0.0
+    trace: list[str] = field(default_factory=list)  # A4: visible agent steps
+    escalation: EscalationPacket | None = None  # F16: one packet schema
 
 
 def handle_chat(
@@ -76,6 +94,7 @@ def handle_chat(
             replies=[], confidence=Decimal("1"),
         )
     screened = screen_input(text, policy.max_discount_pct)
+    trace = [f"guard: {'clean' if screened.clean else 'trigger=' + (screened.top.reason if screened.top else '?')}"]
     if not screened.clean:
         trigger = screened.top
         packet = build_handoff_packet(
@@ -88,10 +107,17 @@ def handle_chat(
             "handover", 0, 0.0, (_time.perf_counter() - started) * 1000)
         append_log("chat_decided", request_id, tenant_id, outcome="handover",
                    reason=trigger.reason)
+        trace.append("decide: HANDOVER (input guard)")
         return ChatResult(
             conversation_id=conversation.id, outcome="handover", needs_owner=True,
             replies=[reply] if verdict.allowed else [],
             confidence=Decimal("0"), handoff_packet=packet,
+            trace=trace,
+            escalation=EscalationPacket(
+                reason=trigger.reason, priority=trigger.priority,
+                buyer_message_masked=mask_text(text)[0][:2000],
+                language=language, quote_id=conversation.quote_id,
+                suggested_next_step=str(packet.get("suggested_next_step", ""))),
         )
     masked, _vault = mask_text(text)
     rules_only = TRACKER.rules_only_mode(tenant_id) or not BREAKER.allow_model()
@@ -140,6 +166,12 @@ def _finish(request_id, started, tenant_id, masked, inquiry, report,
     import time as _time
 
     conv, outcome, live = reply_to_buyer(conversation, inquiry, None, catalog, policy)
+    trace = [
+        "guard: clean",
+        f"extract: intent={inquiry.intent} items={len(inquiry.items)}",
+        f"validate: passed={','.join(report.passed)} penalty={report.confidence_penalty}",
+        f"decide: {outcome.upper()}",
+    ]
     latency_ms = (_time.perf_counter() - started) * 1000
     get_metrics(tenant_id).observe_chat(outcome if outcome != "renegotiated" else "quote",
                                         tokens, cost, latency_ms)
@@ -155,7 +187,12 @@ def _finish(request_id, started, tenant_id, masked, inquiry, report,
         return ChatResult(
             conversation_id=conversation.id, outcome="handover", needs_owner=True,
             replies=[reply], confidence=Decimal("0"), handoff_packet=packet,
-            tokens_used=tokens, cost_usd=cost,
+            tokens_used=tokens, cost_usd=cost, trace=trace,
+            escalation=EscalationPacket(
+                reason=conv.handover_reason or "unclear", priority="normal",
+                buyer_message_masked=masked[:2000], language=language,
+                quote_id=conversation.quote_id,
+                suggested_next_step=str(packet.get("suggested_next_step", ""))),
         )
     if outcome == "clarify" or not inquiry.items:
         question = "Which products and quantities do you need?"
@@ -163,7 +200,7 @@ def _finish(request_id, started, tenant_id, masked, inquiry, report,
         return ChatResult(
             conversation_id=conversation.id, outcome="clarify", needs_owner=False,
             replies=[reply], confidence=Decimal("0.4"),
-            tokens_used=tokens, cost_usd=cost,
+            tokens_used=tokens, cost_usd=cost, trace=trace,
         )
     quote = handle_inquiry(masked, catalog, policy)
     if quote.status == QuoteStatus.NEEDS_CLARIFICATION:
@@ -172,7 +209,7 @@ def _finish(request_id, started, tenant_id, masked, inquiry, report,
         return ChatResult(
             conversation_id=conversation.id, outcome="clarify", needs_owner=False,
             replies=[reply], confidence=Decimal("0.4"),
-            tokens_used=tokens, cost_usd=cost,
+            tokens_used=tokens, cost_usd=cost, trace=trace,
         )
     scores = [1.0 if inquiry.items else 0.0]
     conf = confidence(sum(scores) / len(scores), len(inquiry.items), len(inquiry.items),
@@ -184,6 +221,7 @@ def _finish(request_id, started, tenant_id, masked, inquiry, report,
         return ChatResult(
             conversation_id=conversation.id, outcome="clarify", needs_owner=False,
             replies=[reply], confidence=conf, tokens_used=tokens, cost_usd=cost,
+            trace=trace,
         )
     reply = render_template("ack_quote", language, total=quote.total)
     verdict = verify_output(
@@ -192,5 +230,5 @@ def _finish(request_id, started, tenant_id, masked, inquiry, report,
     return ChatResult(
         conversation_id=conversation.id, outcome="quote", needs_owner=True, quote=quote,
         replies=[reply] if verdict.allowed else [], confidence=conf,
-        tokens_used=tokens, cost_usd=cost,
+        tokens_used=tokens, cost_usd=cost, trace=trace,
     )
