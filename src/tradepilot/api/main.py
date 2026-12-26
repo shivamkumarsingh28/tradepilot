@@ -5,7 +5,6 @@ from typing import Optional
 from fastapi import Depends, FastAPI, Header, HTTPException
 
 from ..agents.pipeline import approve, handle_inquiry, reject, render_quote_text
-from ..channels.telegram import parse_update
 from ..config import get_settings
 from ..domain.catalog import load_catalog
 from ..domain.models import Conversation, ConversationState, Quote, QuoteStatus
@@ -69,21 +68,6 @@ def chat(payload: dict) -> dict:
         "replies": result.replies,
         "confidence": str(result.confidence),
     }
-
-
-@app.post("/v1/webhooks/telegram")
-def telegram_webhook_v1(update: dict) -> dict:
-    return telegram_webhook(update)
-
-
-@app.post("/webhooks/telegram")
-def telegram_webhook(update: dict) -> dict:
-    chat_id, text = parse_update(update)
-    if not text:
-        return {"ok": True}
-    quote = handle_inquiry(text, CATALOG, POLICY)
-    QUOTES[quote.id] = quote
-    return {"ok": True, "quote_id": quote.id, "chat_id": chat_id}
 
 
 @app.get("/quotes", dependencies=[Depends(owner_auth)])

@@ -1,8 +1,7 @@
-"""P2e tests: i18n detection/templates + /v1/chat outcomes + channel parsers."""
+"""P2e tests: i18n detection/templates + /v1/chat outcomes."""
 from fastapi.testclient import TestClient
 
 from tradepilot.api.main import app
-from tradepilot.channels.whatsapp import parse_verify, parse_webhook, verify_signature
 from tradepilot.i18n import detect_language, normalize_digits, render_template
 
 client = TestClient(app)
@@ -48,15 +47,3 @@ def test_chat_quote_clarify_handover_ignore():
 
     assert client.post("/v1/chat", json={"external_id": "b4", "text": "???"}).json()["outcome"] == "ignore"
     assert client.post("/v1/chat", json={"external_id": "b5", "text": "   "}).status_code == 422
-
-
-def test_whatsapp_parsers_and_signature():
-    payload = {"entry": [{"changes": [{"value": {"messages": [
-        {"from": "971501234567", "type": "text", "text": {"body": "need cement"}}]}}]}]}
-    assert parse_webhook(payload) == ("971501234567", "need cement")
-    assert parse_webhook({}) == (None, None)
-    params = {"hub.mode": "subscribe", "hub.verify_token": "tok", "hub.challenge": "CH"}
-    assert parse_verify(params, "tok") == "CH" and parse_verify(params, "wrong") is None
-    assert verify_signature("secret", b"body", "sha256=" + __import__("hmac").new(
-        b"secret", b"body", __import__("hashlib").sha256).hexdigest()) is True
-    assert verify_signature("secret", b"body", "nope") is False

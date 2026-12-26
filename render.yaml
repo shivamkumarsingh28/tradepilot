@@ -1,38 +1,15 @@
-# Render blueprint: TradePilot API (web) + owner console (web).
+# Render blueprint: single Streamlit service (UI-only deploy).
 #
-# Free-tier friendly: no Postgres/Redis addons needed (prototype uses the
-# in-memory store; db/schema.sql is the Phase-5 target). Mock LLM by default,
-# so no paid API keys are required.
+# The owner console imports the core library directly (no API service).
+# Prototype uses the in-memory store; db/schema.sql is the Phase-5 target.
+# Mock LLM by default, so no paid API keys are required.
 #
 # Set these in the Render dashboard (Environment tab):
-#   OWNER_API_KEY  ADMIN_API_KEY  APP_SECRET   (generate: openssl rand -hex 32)
-# Optional: TELEGRAM_BOT_TOKEN, LLM_PROVIDER/LLM_MODEL/LLM_API_KEY + prices.
+#   OWNER_API_KEY  APP_SECRET  ADMIN_API_KEY   (generate: openssl rand -hex 32)
 # Never commit real values; .env stays local only.
 services:
   - type: web
-    name: tradepilot-api
-    runtime: python
-    plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn tradepilot.api.main:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /health
-    envVars:
-      - key: APP_ENV
-        value: prod
-      - key: LLM_PROVIDER
-        value: mock
-      - key: CATALOG_PATH
-        value: data/sample/catalog.csv
-      - key: PYTHONPATH
-        value: src
-      - key: OWNER_API_KEY
-        sync: false
-      - key: ADMIN_API_KEY
-        sync: false
-      - key: APP_SECRET
-        sync: false
-  - type: web
-    name: tradepilot-ui
+    name: tradepilot
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
@@ -46,4 +23,8 @@ services:
       - key: PYTHONPATH
         value: src
       - key: OWNER_API_KEY
+        sync: false
+      - key: APP_SECRET
+        sync: false
+      - key: ADMIN_API_KEY
         sync: false

@@ -10,7 +10,5 @@ COPY prompts ./prompts
 RUN pip install --no-cache-dir --no-deps -e . \
  && useradd -m appuser && chown -R appuser:appuser /app
 USER appuser
-EXPOSE 8000 8501
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD python -c "import os, urllib.request; urllib.request.urlopen('http://localhost:' + os.getenv('PORT', '8000') + '/health')"
-CMD ["uvicorn", "tradepilot.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+EXPOSE 8501
+CMD ["streamlit", "run", "ui/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]
